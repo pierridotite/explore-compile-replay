@@ -11,7 +11,7 @@
 | 7 つの法則、[`spec/laws.md`](../../../spec/laws.md) | ドラフト |
 | コア、[`packages/core`](../../../packages/core/src/index.ts) | 最初の部分：ドライバーを通じたトレースの記録、検証、ハッシュ、パラメーターの解決、ソースマップの確認、記録済みのバグとリグレッションの区別 |
 | `ecr` コマンド、[`packages/cli`](../../../packages/cli/src/run.ts) | このリポジトリから実行：`validate`、`compile`、`replay`、`repair`、`conformance`。npm にはまだありません。[コマンド](command.md)を参照 |
-| エージェントが探索するための MCP サーバー | 未着手。コントリビュート歓迎：[CONTRIBUTING.md](../../../CONTRIBUTING.md) |
+| MCP サーバー、[最初の版](../../../packages/mcp/README.md) | 4 つの stdio ツールでメモリ上の参照アダプターを探索し、有効なトレースを返す。コンパイル済みリプレイでテスト済み。他のアダプターはまだ未対応 |
 | リファレンスアダプター、[`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | 動作します。メモリ上の ToDo リストで、普通の `node:test` ファイルにコンパイルされます |
 | 適合性キット、[`packages/conformance`](../../../packages/conformance/src/index.ts) | L1、L2、L3、L4（ネットワーク遮断時）、L5、L7、そして呼び出し側が与える振る舞いの変化による L6 を検証 |
 | 修復、[`packages/core`](../../../packages/core/src/repair.ts) | 最初の部分：`ecr repair` は、ずれたステップの新しい操作を受け入れるか拒否します。モデルを呼ばず、自分では何も提案しません。LocalSend で Android エミュレーター上では、文言の変更で壊れた 26 本のトレースのうち 25 本でエージェントの提案を受け入れ、チェックはすべてそのままでした。失敗したチェックへの提案はすべて拒否しました。2 ステップの変更が必要な場合は拒否します |

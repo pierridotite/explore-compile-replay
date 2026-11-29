@@ -240,7 +240,7 @@ ECR 是一种模式，而不是一个移动端工具：任何智能体能够使�
 
 ## 参与贡献
 
-现在最值得挑战的是契约：[提一个 issue](https://github.com/pierridotite/explore-compile-replay/issues/new)，说说哪里不适合你的系统。如果想写代码，[CONTRIBUTING.md](../../CONTRIBUTING.md) 列出了两个开放的大块工作（一个 Web 适配器和一个 MCP 服务器），以及适合入门的小任务。
+现在最值得挑战的是契约：[提一个 issue](https://github.com/pierridotite/explore-compile-replay/issues/new)，说说哪里不适合你的系统。如果想写代码，[CONTRIBUTING.md](../../CONTRIBUTING.md) 列出了开放的 Web 适配器、MCP 的后续工作以及适合入门的小任务。[MCP 服务器的第一版](../../packages/mcp/README.md)通过 stdio 探索参考适配器。
 
 <a href="https://github.com/pierridotite/explore-compile-replay/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/explore-compile-replay" alt="Contributors" /></a>
 

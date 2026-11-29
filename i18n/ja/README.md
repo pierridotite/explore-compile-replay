@@ -240,7 +240,7 @@ ECR はパターンであり、モバイル用のツールではありません�
 
 ## コントリビュート
 
-今いちばん議論したいのは契約です：[issue を開いて](https://github.com/pierridotite/explore-compile-replay/issues/new)、あなたのシステムに合わない点を教えてください。コードを書くなら、[CONTRIBUTING.md](../../CONTRIBUTING.md) に、空いている 2 つの大きな作業（Web アダプターと MCP サーバー）と、手始めに向いた小さなタスクがあります。
+今いちばん議論したいのは契約です：[issue を開いて](https://github.com/pierridotite/explore-compile-replay/issues/new)、あなたのシステムに合わない点を教えてください。コードを書くなら、[CONTRIBUTING.md](../../CONTRIBUTING.md) に、空いている Web アダプター、MCP の続きの作業、手始めに向いた小さなタスクがあります。[MCP サーバーの最初の版](../../packages/mcp/README.md)は stdio で参照アダプターを探索します。
 
 <a href="https://github.com/pierridotite/explore-compile-replay/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/explore-compile-replay" alt="Contributors" /></a>
 

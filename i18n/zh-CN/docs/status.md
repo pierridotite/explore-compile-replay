@@ -11,7 +11,7 @@
 | 七条定律，[`spec/laws.md`](../../../spec/laws.md) | 草案 |
 | 核心，[`packages/core`](../../../packages/core/src/index.ts) | 第一部分：通过驱动记录轨迹、校验、计算哈希、解析参数、检查源码映射、区分已记录的 bug 和回归 |
 | `ecr` 命令，[`packages/cli`](../../../packages/cli/src/run.ts) | 从本仓库运行：`validate`、`compile`、`replay`、`repair`、`conformance`。还没有发布到 npm。见[命令说明](command.md) |
-| MCP 服务器，供智能体探索 | 尚未开始。欢迎贡献：[CONTRIBUTING.md](../../../CONTRIBUTING.md) |
+| MCP 服务器，[第一版](../../../packages/mcp/README.md) | 四个 stdio 工具探索内存中的参考适配器并返回有效的轨迹；已通过编译后的回放测试。尚不支持其他适配器 |
 | 参考适配器，[`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | 可以运行。一个内存中的待办清单，编译为普通的 `node:test` 文件 |
 | 一致性套件，[`packages/conformance`](../../../packages/conformance/src/index.ts) | 检查 L1、L2、L3、L4（断网时）、L5 和 L7，以及借助调用方提供的行为变化检查 L6 |
 | 修复，[`packages/core`](../../../packages/core/src/repair.ts) | 第一部分：`ecr repair` 对出现偏差的那一步接受或拒绝一个新操作。它不调用模型，自己也不提出任何方案。在 LocalSend 上、在 Android 模拟器中，它为 26 份因文案改写而中断的轨迹中的 25 份接受了智能体的提议，所有检查保持不变，并拒绝了所有针对失败检查的提议。需要改两步的改动会被拒绝 |

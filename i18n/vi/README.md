@@ -240,7 +240,7 @@ Với chính phần mã, giấy phép Apache-2.0 quyết định: mọi bản sa
 
 ## Đóng góp
 
-Điều đáng thử thách nhất lúc này là hợp đồng: [mở một issue](https://github.com/pierridotite/explore-compile-replay/issues/new) và cho biết điều gì không hợp với hệ thống của bạn. Nếu muốn viết code, [CONTRIBUTING.md](../../CONTRIBUTING.md) liệt kê hai phần lớn đang mở, một adapter web và một máy chủ MCP, cùng các việc nhỏ hơn để bắt đầu.
+Điều đáng thử thách nhất lúc này là hợp đồng: [mở một issue](https://github.com/pierridotite/explore-compile-replay/issues/new) và cho biết điều gì không hợp với hệ thống của bạn. Nếu muốn viết code, [CONTRIBUTING.md](../../CONTRIBUTING.md) liệt kê adapter web đang mở, phần việc tiếp theo cho MCP và các việc nhỏ hơn. [Phiên bản đầu của máy chủ MCP](../../packages/mcp/README.md) khám phá adapter tham chiếu qua stdio.
 
 <a href="https://github.com/pierridotite/explore-compile-replay/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/explore-compile-replay" alt="Contributors" /></a>
 

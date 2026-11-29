@@ -240,7 +240,7 @@ Kodun kendisi için Apache-2.0 lisansı geçerlidir: ECR kodunun her kopyası, f
 
 ## Katkıda bulunma
 
-Şu an sorgulanması gereken şey sözleşme: [bir issue açın](https://github.com/pierridotite/explore-compile-replay/issues/new) ve sisteminize neyin uymayacağını söyleyin. Kod yazmak için [CONTRIBUTING.md](../../CONTRIBUTING.md), açık iki büyük parçayı (bir web adaptörü ve bir MCP sunucusu) ve başlamak için daha küçük görevleri listeler.
+Şu an sorgulanması gereken şey sözleşme: [bir issue açın](https://github.com/pierridotite/explore-compile-replay/issues/new) ve sisteminize neyin uymayacağını söyleyin. Kod yazmak için [CONTRIBUTING.md](../../CONTRIBUTING.md), açık web adaptörünü, MCP üzerindeki sonraki işleri ve daha küçük görevleri listeler. [MCP sunucusunun ilk sürümü](../../packages/mcp/README.md) referans adaptörü stdio üzerinden keşfeder.
 
 <a href="https://github.com/pierridotite/explore-compile-replay/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/explore-compile-replay" alt="Contributors" /></a>
 

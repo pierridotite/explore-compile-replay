@@ -5,6 +5,8 @@
 - **Conformance kit, law L6**: a case can now supply behaviour changes, a replay of the unchanged artifact on a changed system. The kit checks that it fails the named oracle and that repair refuses it. On the reference adapter L6 now passes. (#20)
 - **Mobile adapter**: `pressKey` also accepts `Tab`, `Escape`, `Power`, `Lock`, `Volume Up` and `Volume Down`, Maestro's own key names. (#19)
 - **Python check of the traces**: `scripts/check-examples.py` validates the example traces with the published JSON Schema, without TypeScript. (#18)
+- **MCP server, first slice**: four stdio tools (start, act, check, finish) let an agent explore the in-memory reference adapter and get a valid trace back. Other adapters are not supported yet. See [packages/mcp](packages/mcp/README.md). (#21)
+- **Fixes**: a parameter named `__proto__`, `constructor` or `toString` now resolves only from its own value (#24); the conformance kit refuses a replay count that is not a positive integer (#25) and a source map with a line below 1 (#29); a malformed Maestro debug record no longer hides the failed step (#28).
 
 ## 0.1.0 (2026-11-26)
 

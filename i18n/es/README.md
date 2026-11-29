@@ -240,7 +240,7 @@ Para el código en sí, manda la licencia Apache-2.0: toda copia, fork o paquete
 
 ## Contribuir
 
-Lo que más conviene cuestionar ahora es el contrato: [abre un issue](https://github.com/pierridotite/explore-compile-replay/issues/new) y di qué no encajaría en tu sistema. Para escribir código, [CONTRIBUTING.md](../../CONTRIBUTING.md) enumera dos piezas grandes abiertas, un adaptador web y un servidor MCP, y tareas más pequeñas para empezar.
+Lo que más conviene cuestionar ahora es el contrato: [abre un issue](https://github.com/pierridotite/explore-compile-replay/issues/new) y di qué no encajaría en tu sistema. Para escribir código, [CONTRIBUTING.md](../../CONTRIBUTING.md) enumera el adaptador web abierto, más trabajo sobre MCP y tareas más pequeñas. La [primera versión del servidor MCP](../../packages/mcp/README.md) explora el adaptador de referencia por stdio.
 
 <a href="https://github.com/pierridotite/explore-compile-replay/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/explore-compile-replay" alt="Contributors" /></a>
 

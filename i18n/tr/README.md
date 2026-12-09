@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](../../LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[Hızlı başlangıç](#quick-start)** · **[Belgeler](docs/command.md)** · **[Makale ve şartname](#paper-and-specification)** · **[Katkıda bulunma](../../CONTRIBUTING.md)** · **[Değişiklikler](../../CHANGELOG.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · Türkçe</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,27 @@
 
 Yapay zekâ ajanları kimsenin test etmeyi düşünmediği şeyleri bulmakta iyidir. Ama yavaştırlar, her çalıştırmada para harcatırlar ve aynı yolu asla iki kez izlemezler, bu yüzden CI'a uymazlar. Explore-Compile-Replay (ECR) ilk kısmı tutar ve gerisini atar: ajan bir kez çalışır ve izlediği yol, herkesin okuyabileceği, inceleyebileceği ve çalıştırabileceği sade bir test dosyası olarak saklanır.
 
-> **İlk taslak, 24 Kasım 2026'da açıldı, artık gerçek bir uygulamada ölçüldü.** LocalSend'de biri kararsız 7 iz, eklenen 25 değişiklikle karşılaştı: hiçbir gerileme yeşil bitmedi ve yeniden yazılmış bir metin yüzünden bozulan 26 izden 25'i için tek adımlık bir onarım, hiçbir kontrol değişmeden kabul edildi. İki adım gerektiren değişiklikler reddedilir ve metin ile yapı değişikliklerinin yarısından azı tam olarak onarıldı: [sonuçlar ve sınırlar](#results-on-localsend).
+<a name="paper"></a>
+
+## Makale
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. Ön baskı, 8 sayfa: [PDF](../../paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [protokol](../../paper/protocol.md) · [sonuç dosyaları](../../paper/results/).
+
+Gerçek bir açık kaynak uygulama olan LocalSend'de ölçüldü: eklenen hiçbir gerileme yeşil bitmedi ve yeniden yazılmış bir metin yüzünden bozulan 26 izden 25'i için tek adımlık bir onarım, hiçbir kontrol değişmeden kabul edildi. İki adım gerektiren değişiklikler reddedilir: [sonuçlar ve sınırlar](#results-on-localsend).
+
+Atıf için:
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 <a name="quick-start"></a>
 
@@ -157,6 +178,7 @@ ECR'nin aleyhine olanlar: bir iz kararlı değil ve bir Geri basışının hemen
 
 - **Bugün çalışan:** `ecr` komutu (`validate`, `compile`, `replay`, `repair`, `conformance`), bir referans adaptör ve Maestro akışlarına derleyen bir mobil adaptör. LocalSend'de, Android emülatörlerinde ölçüldü: model kullanmayan yeniden oynatmalar ve `ecr repair`'in cihaz üzerinde denetlediği onarımlar.
 - **Yayımlandı:** 26 Kasım 2026'da 0.1.0 sürümü ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) ve makalenin ön baskısı ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), ikisi de Zenodo'da.
+- **0.1.0'dan beri:** L6 yasası artık referans adaptörde geçiyor, ilk MCP sunucusu bir ajanın referans adaptörü keşfetmesini ve geçerli bir iz almasını sağlıyor ve örnek izler Python ile denetlenebiliyor. Bunlar ilk dış katkıcı [Sahinord](https://github.com/Sahinord)'un 9 pull request'iyle geldi. Ayrıntılar: [CHANGELOG.md](../../CHANGELOG.md).
 - **Henüz yok:** iOS, npm'de bir paket.
 
 Parça parça: [docs/status.md](docs/status.md).
@@ -229,7 +251,7 @@ Ya da sayfanın açık veya koyu temasına uyan bu düğme:
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-Bir makalede, bir konuşmada ya da bir ürün sayfasında depoya atıf yapın: GitHub'daki "Cite this repository" düğmesi kaynağı [CITATION.cff](../../CITATION.cff) dosyasından verir. Her sürüm Zenodo'da kendi DOI'siyle arşivlenir ve [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) her zaman en son sürümü gösterir.
+Bir makalede, makaleye [yukarıdaki BibTeX](#paper) ile atıf yapın. Yazılıma atıf için GitHub'daki "Cite this repository" düğmesi, [CITATION.cff](../../CITATION.cff) dosyasından referansı verir. Her sürüm kendi DOI'siyle Zenodo'da arşivlenir ve [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) her zaman en son sürümü gösterir.
 
 Kodun kendisi için Apache-2.0 lisansı geçerlidir: ECR kodunun her kopyası, fork'u ya da paketi, değiştirilmiş olsun ya da olmasın, [LICENSE](../../LICENSE) ve [NOTICE](../../NOTICE) dosyalarını korumak zorundadır. NOTICE, ECR'nin adını ve bu deponun bağlantısını içerir.
 

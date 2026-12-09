@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](../../LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[Bắt đầu nhanh](#quick-start)** · **[Tài liệu](docs/command.md)** · **[Bài báo và đặc tả](#paper-and-specification)** · **[Đóng góp](../../CONTRIBUTING.md)** · **[Nhật ký thay đổi](../../CHANGELOG.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · Tiếng Việt · [Türkçe](../tr/README.md)</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,27 @@
 
 Các agent AI giỏi tìm ra những chỗ không ai nghĩ đến việc test. Nhưng chúng chậm, tốn tiền mỗi lần chạy và không bao giờ đi cùng một đường hai lần, nên không hợp với CI. Explore-Compile-Replay (ECR) giữ phần đầu và bỏ phần còn lại: agent chạy một lần, và đường đi của nó được giữ lại thành một file test bình thường mà ai cũng đọc, review và chạy được.
 
-> **Bản nháp đầu tiên, mở ngày 24 tháng 11 năm 2026, nay đã đo trên một ứng dụng thật.** Trên LocalSend, 7 trace, trong đó một trace không ổn định, gặp 25 thay đổi được cài vào: không có hồi quy nào kết thúc màu xanh, và một lần sửa chỉ một bước được chấp nhận cho 25 trong 26 trace bị hỏng do một đoạn văn bản được viết lại, mọi kiểm tra giữ nguyên. Thay đổi cần sửa hai bước sẽ bị từ chối, và chưa đến một nửa số thay đổi về văn bản và cấu trúc được sửa trọn vẹn: [kết quả và giới hạn](#results-on-localsend).
+<a name="paper"></a>
+
+## Bài báo
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. Preprint, 8 trang: [PDF](../../paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [giao thức](../../paper/protocol.md) · [tệp kết quả](../../paper/results/).
+
+Đã đo trên LocalSend, một ứng dụng mã nguồn mở thật: không có hồi quy được cài vào nào kết thúc màu xanh, và một lần sửa chỉ một bước được chấp nhận cho 25 trong 26 trace bị hỏng do một đoạn văn bản được viết lại, mọi kiểm tra giữ nguyên. Thay đổi cần sửa hai bước sẽ bị từ chối: [kết quả và giới hạn](#results-on-localsend).
+
+Để trích dẫn:
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 <a name="quick-start"></a>
 
@@ -157,6 +178,7 @@ Những điểm bất lợi cho ECR: một trace không ổn định, thất b�
 
 - **Đã chạy được:** lệnh `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), một adapter tham chiếu, và một adapter di động biên dịch ra flow Maestro. Đã đo trên LocalSend, trên trình giả lập Android: phát lại không dùng mô hình, và các lần sửa được `ecr repair` kiểm tra ngay trên thiết bị.
 - **Đã phát hành:** ngày 26 tháng 11 năm 2026, phiên bản 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) và bản preprint của bài báo ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), cả hai đều trên Zenodo.
+- **Từ bản 0.1.0:** luật L6 nay đạt trên adapter tham chiếu, một máy chủ MCP đầu tiên cho phép agent khám phá adapter tham chiếu và nhận lại một trace hợp lệ, và các trace mẫu có thể được kiểm tra bằng Python. Những phần này đến từ 9 pull request của [Sahinord](https://github.com/Sahinord), người đóng góp bên ngoài đầu tiên. Chi tiết: [CHANGELOG.md](../../CHANGELOG.md).
 - **Chưa có:** iOS, gói trên npm.
 
 Chi tiết từng phần: [docs/status.md](docs/status.md).
@@ -229,7 +251,7 @@ Hoặc nút này, tự đổi theo giao diện sáng hay tối của trang:
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-Trong một bài báo, một bài nói hay trang của một sản phẩm, hãy trích dẫn repo: nút "Cite this repository" trên GitHub cho bạn thông tin trích dẫn, lấy từ [CITATION.cff](../../CITATION.cff). Mỗi phiên bản được lưu trữ trên Zenodo với DOI riêng, và [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) luôn trỏ tới phiên bản mới nhất.
+Trong một bài báo, hãy trích dẫn bài báo bằng [BibTeX ở trên](#paper). Để trích dẫn phần mềm, nút "Cite this repository" trên GitHub đưa ra tham chiếu, lấy từ [CITATION.cff](../../CITATION.cff). Mỗi phiên bản được lưu trữ trên Zenodo với DOI riêng, và [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) luôn trỏ tới bản mới nhất.
 
 Với chính phần mã, giấy phép Apache-2.0 quyết định: mọi bản sao, fork hay gói chứa mã của ECR, dù có sửa hay không, đều phải giữ lại hai tệp [LICENSE](../../LICENSE) và [NOTICE](../../NOTICE). NOTICE ghi tên ECR và dẫn về repo này.
 

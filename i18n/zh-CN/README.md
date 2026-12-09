@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](../../LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[快速开始](#quick-start)** · **[文档](docs/command.md)** · **[论文与规范](#paper-and-specification)** · **[参与贡献](../../CONTRIBUTING.md)** · **[更新日志](../../CHANGELOG.md)**
 
 <sub>[English](../../README.md) · 简体中文 · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md)</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,27 @@
 
 AI 智能体擅长发现没人想到要测的地方。但它们很慢，每次运行都要花钱，而且从不会两次走同一条路径，所以放不进 CI。Explore-Compile-Replay（ECR）保留前一半，去掉后一半：智能体只运行一次，它走过的路径被保存成一份普通的测试文件，任何人都能阅读、评审和运行。
 
-> **早期草案，2026 年 11 月 24 日公开，现已在真实应用上测量。** 在 LocalSend 上，7 份轨迹（其中一份不稳定）面对 25 处注入的改动：没有任何回归以通过告终；在 26 份因文案改写而中断的轨迹中，有 25 份接受了只改一步的修复，所有检查保持不变。需要改两步的改动会被拒绝，文案和结构类改动中完全修复的不到一半：[结果与局限](#results-on-localsend)。
+<a name="paper"></a>
+
+## 论文
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. 预印本，8 页：[PDF](../../paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [评估方案](../../paper/protocol.md) · [结果文件](../../paper/results/)。
+
+在真实的开源应用 LocalSend 上测量：没有任何注入的回归以通过告终；在 26 份因文案改写而中断的轨迹中，有 25 份接受了只改一步的修复，所有检查保持不变。需要改两步的改动会被拒绝：[结果与局限](#results-on-localsend)。
+
+引用方式：
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 <a name="quick-start"></a>
 
@@ -157,6 +178,7 @@ ECR 想成为任何人都能实现的标准，而不只是一个工具。
 
 - **现在可用：** `ecr` 命令（`validate`、`compile`、`replay`、`repair`、`conformance`）、一个参考适配器，以及一个编译为 Maestro flow 的移动适配器。已在 LocalSend 上、在 Android 模拟器中测量：不调用模型的重放，以及由 `ecr repair` 在设备上检查的修复。
 - **已发布：** 2026 年 11 月 26 日，0.1.0 版本（[10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)）和论文的预印本（[10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)），都在 Zenodo 上。
+- **0.1.0 之后：** 法则 L6 现已在参考适配器上通过；首个 MCP 服务器让智能体可以探索参考适配器并拿回一份有效的轨迹；示例轨迹也可以用 Python 校验。这些来自首位外部贡献者 [Sahinord](https://github.com/Sahinord) 的 9 个 pull request。详情：[CHANGELOG.md](../../CHANGELOG.md)。
 - **尚未开始：** iOS、npm 包。
 
 逐个部分的说明：[docs/status.md](docs/status.md)。
@@ -229,7 +251,7 @@ ECR 是一种模式，而不是一个移动端工具：任何智能体能够使�
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-在论文、演讲或产品页面中，请引用本仓库：GitHub 上的 "Cite this repository" 按钮会根据 [CITATION.cff](../../CITATION.cff) 给出引用信息。每个版本都存档在 Zenodo 上，并有自己的 DOI；[10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) 始终指向最新版本。
+在论文中，请用[上方的 BibTeX](#paper) 引用论文。若要引用软件本身，GitHub 上的 "Cite this repository" 按钮会根据 [CITATION.cff](../../CITATION.cff) 给出引用信息。每个版本都在 Zenodo 存档并有自己的 DOI，[10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) 始终指向最新版本。
 
 至于代码本身，以 Apache-2.0 许可证为准：ECR 代码的任何副本、fork 或软件包，无论是否修改，都必须保留 [LICENSE](../../LICENSE) 和 [NOTICE](../../NOTICE) 两个文件。NOTICE 写明了 ECR 的名称和本仓库的链接。
 

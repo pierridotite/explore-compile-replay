@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](../../LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[クイックスタート](#quick-start)** · **[ドキュメント](docs/command.md)** · **[論文と仕様](#paper-and-specification)** · **[コントリビュート](../../CONTRIBUTING.md)** · **[変更履歴](../../CHANGELOG.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · 日本語 · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md)</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,27 @@
 
 AI エージェントは、誰もテストしようと思わなかった箇所を見つけるのが得意です。一方で遅く、実行のたびにお金がかかり、同じ経路を二度たどることがないため、CI には向きません。Explore-Compile-Replay（ECR）は前者を残し、後者を取り除きます。エージェントは一度だけ動き、その経路は誰でも読めて、レビューでき、実行できる普通のテストファイルとして残ります。
 
-> **初期ドラフト、2026 年 11 月 24 日に公開、実際のアプリで計測済み。** LocalSend で、7 本のトレース（うち 1 本は不安定）に 25 個の変更を注入しました。回帰がグリーンで終わったことは一度もなく、文言の変更で壊れた 26 本のトレースのうち 25 本で 1 ステップだけの修復が受け入れられ、チェックはすべてそのままでした。2 ステップの変更が必要な場合は拒否され、文言と構造の変更のうち完全に修復できたのは半分未満です：[結果と限界](#results-on-localsend)。
+<a name="paper"></a>
+
+## 論文
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. プレプリント、8 ページ：[PDF](../../paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [評価プロトコル](../../paper/protocol.md) · [結果ファイル](../../paper/results/)。
+
+実際のオープンソースアプリ LocalSend で計測しました。注入した回帰がグリーンで終わったことは一度もなく、文言の変更で壊れた 26 本のトレースのうち 25 本で 1 ステップだけの修復が受け入れられ、チェックはすべてそのままでした。2 ステップの変更が必要な場合は拒否されます：[結果と限界](#results-on-localsend)。
+
+引用するには：
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 <a name="quick-start"></a>
 
@@ -157,6 +178,7 @@ ECR に不利な点：1 本のトレースが安定せず、20 回中 3 回、�
 
 - **今動くもの：** `ecr` コマンド（`validate`、`compile`、`replay`、`repair`、`conformance`）、リファレンスアダプター、そして Maestro フローにコンパイルするモバイルアダプター。LocalSend で Android エミュレーター上で計測済み：モデルなしの再生と、`ecr repair` がデバイス上で確認した修復。
 - **リリース済み：** 2026 年 11 月 26 日に、バージョン 0.1.0（[10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)）と論文のプレプリント（[10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)）。どちらも Zenodo にあります。
+- **0.1.0 以降：** 法則 L6 がリファレンスアダプターで通るようになり、最初の MCP サーバーでエージェントがリファレンスアダプターを探索して有効なトレースを受け取れるようになり、サンプルのトレースを Python で検証できるようになりました。いずれも最初の外部コントリビューター [Sahinord](https://github.com/Sahinord) による 9 件の pull request です。詳細：[CHANGELOG.md](../../CHANGELOG.md)。
 - **未着手：** iOS、npm パッケージ。
 
 部分ごとの状況：[docs/status.md](docs/status.md)。
@@ -229,7 +251,7 @@ ECR はパターンであり、モバイル用のツールではありません�
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-論文、講演、製品ページでは、リポジトリを引用してください。GitHub の "Cite this repository" ボタンが [CITATION.cff](../../CITATION.cff) から参照情報を出します。各バージョンは Zenodo にアーカイブされ、それぞれ DOI を持ちます。[10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) は常に最新版を指します。
+論文では、[上の BibTeX](#paper) で論文を引用してください。ソフトウェア自体を引用する場合は、GitHub の "Cite this repository" ボタンが [CITATION.cff](../../CITATION.cff) から参照情報を出します。各バージョンは Zenodo にアーカイブされ、それぞれ DOI を持ちます。[10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) は常に最新版を指します。
 
 コードそのものについては Apache-2.0 ライセンスが定めています。ECR のコードのコピー、フォーク、パッケージは、変更の有無にかかわらず、[LICENSE](../../LICENSE) と [NOTICE](../../NOTICE) の 2 つのファイルを残さなければなりません。NOTICE には ECR の名前とこのリポジトリへのリンクが書かれています。
 

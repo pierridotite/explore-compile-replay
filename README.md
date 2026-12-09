@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[Quick start](#quick-start)** · **[Documentation](docs/command.md)** · **[Paper and specification](#paper-and-specification)** · **[Contributing](CONTRIBUTING.md)** · **[Changelog](CHANGELOG.md)**
 
 <sub>English · [简体中文](i18n/zh-CN/README.md) · [日本語](i18n/ja/README.md) · [Español](i18n/es/README.md) · [Português](i18n/pt-BR/README.md) · [Tiếng Việt](i18n/vi/README.md) · [Türkçe](i18n/tr/README.md)</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-follow-dark.svg"><img src="assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,25 @@
 
 AI agents are good at finding what nobody thought to test. They are also slow, they cost money on every run, and they never take the same path twice, so they do not fit in CI. Explore-Compile-Replay (ECR) keeps the first part and removes the rest: the agent runs once, and its path is kept as a plain test file that anyone can read, review and run.
 
-> **Early draft, opened on 24 November 2026, now measured on a real app.** On LocalSend, 7 traces, one of them unstable, met 25 injected changes: no regression ended green, and a one-step repair was accepted for 25 of the 26 traces broken by a reworded text, every check unchanged. Changes that need two steps are refused, and fewer than half of the text and structure changes were repaired in full: [results and limits](#results-on-localsend).
+## Paper
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. Preprint, 8 pages: [PDF](paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [protocol](paper/protocol.md) · [result files](paper/results/).
+
+Measured on LocalSend, a real open-source app: no injected regression ended green, and a one-step repair was accepted for 25 of the 26 traces broken by a reworded text, every check unchanged. Changes that need two steps are refused: [results and limits](#results-on-localsend).
+
+To cite it:
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 ## Quick start
 
@@ -149,6 +168,7 @@ What counts against ECR: one trace is not stable, and fails 3 replays of 20 on t
 
 - **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.
 - **Released:** on 26 November 2026, version 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) and the preprint of the paper ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), both on Zenodo.
+- **Since 0.1.0:** law L6 now passes on the reference adapter, a first MCP server lets an agent explore the reference adapter and get a valid trace back, and the example traces can be checked in Python. They came in 9 pull requests from [Sahinord](https://github.com/Sahinord), the first outside contributor. Details: [CHANGELOG.md](CHANGELOG.md).
 - **Not yet:** iOS, a package on npm.
 
 Part by part: [docs/status.md](docs/status.md).
@@ -217,7 +237,7 @@ Or this button, which follows the light or dark theme of the page:
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-In a paper, a talk or a product page, cite the repository: the "Cite this repository" button on GitHub gives the reference, from [CITATION.cff](CITATION.cff). Every version is archived on Zenodo with its own DOI, and [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) always points to the latest.
+In a paper, cite the paper with the [BibTeX above](#paper). To cite the software, the "Cite this repository" button on GitHub gives the reference, from [CITATION.cff](CITATION.cff). Every version is archived on Zenodo with its own DOI, and [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) always points to the latest.
 
 For the code itself, the Apache-2.0 license decides: a copy, a fork or a package of ECR's code, changed or not, must keep the [LICENSE](LICENSE) and [NOTICE](NOTICE) files. NOTICE names ECR and links to this repository.
 

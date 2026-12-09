@@ -10,14 +10,15 @@
 [![Stars](https://img.shields.io/github/stars/pierridotite/explore-compile-replay?style=flat&label=stars&color=1f883d)](https://github.com/pierridotite/explore-compile-replay/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f883d)](../../LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/pierridotite/explore-compile-replay?color=1f883d)](https://github.com/pierridotite/explore-compile-replay/commits/main)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24565285-18181B)](https://doi.org/10.5281/zenodo.24565285)
+[![Software DOI](https://img.shields.io/badge/software-10.5281%2Fzenodo.24565052-1f883d)](https://doi.org/10.5281/zenodo.24565052)
 
 **[Inicio rápido](#quick-start)** · **[Documentación](docs/command.md)** · **[Artículo y especificación](#paper-and-specification)** · **[Contribuir](../../CONTRIBUTING.md)** · **[Cambios](../../CHANGELOG.md)**
 
 <sub>[English](../../README.md) · [简体中文](../zh-CN/README.md) · [日本語](../ja/README.md) · Español · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md)</sub>
 
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
-<a href="#paper-and-specification"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
+<a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 
 </div>
 
@@ -25,7 +26,27 @@
 
 Los agentes de IA encuentran bien lo que nadie pensó en probar. También son lentos, cuestan dinero en cada ejecución y nunca toman el mismo camino dos veces, así que no encajan en CI. Explore-Compile-Replay (ECR) conserva lo primero y quita lo demás: el agente se ejecuta una vez, y su camino se guarda como un archivo de test normal que cualquiera puede leer, revisar y ejecutar.
 
-> **Borrador inicial, abierto el 24 de noviembre de 2026, ya medido en una app real.** En LocalSend, 7 trazas, una de ellas inestable, se enfrentaron a 25 cambios inyectados: ninguna regresión terminó en verde, y se aceptó una reparación de un solo paso para 25 de las 26 trazas rotas por un texto reformulado, sin cambiar ninguna comprobación. Los cambios que necesitan dos pasos se rechazan, y menos de la mitad de los cambios de texto y de estructura quedaron reparados del todo: [resultados y límites](#results-on-localsend).
+<a name="paper"></a>
+
+## Artículo
+
+**Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests.** Pierre Raffalli, 2026. Preprint, 8 páginas: [PDF](../../paper/ecr-paper.pdf) · [DOI 10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285) · [protocolo](../../paper/protocol.md) · [archivos de resultados](../../paper/results/).
+
+Medido en LocalSend, una app real de código abierto: ninguna regresión inyectada terminó en verde, y se aceptó una reparación de un solo paso para 25 de las 26 trazas rotas por un texto reformulado, sin cambiar ninguna comprobación. Los cambios que necesitan dos pasos se rechazan: [resultados y límites](#results-on-localsend).
+
+Para citarlo:
+
+```bibtex
+@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}
+```
 
 <a name="quick-start"></a>
 
@@ -157,6 +178,7 @@ Lo que cuenta en contra de ECR: una traza no es estable y falla 3 reproducciones
 
 - **Funciona hoy:** el comando `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), un adaptador de referencia y un adaptador móvil que compila a flujos de Maestro. Medido en LocalSend, en emuladores Android: reproducciones sin modelo y reparaciones que `ecr repair` comprobó en el dispositivo.
 - **Publicado:** el 26 de noviembre de 2026, la versión 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) y el preprint del artículo ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), ambos en Zenodo.
+- **Desde la 0.1.0:** la ley L6 ya pasa en el adaptador de referencia, un primer servidor MCP permite a un agente explorar el adaptador de referencia y recibir una traza válida, y las trazas de ejemplo se pueden comprobar en Python. Llegaron en 9 pull requests de [Sahinord](https://github.com/Sahinord), el primer contribuidor externo. Detalle: [CHANGELOG.md](../../CHANGELOG.md).
 - **Todavía no:** iOS, un paquete en npm.
 
 Parte por parte: [docs/status.md](docs/status.md).
@@ -229,7 +251,7 @@ O este botón, que sigue el tema claro u oscuro de la página:
 <a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-dark.svg"><img src="https://raw.githubusercontent.com/pierridotite/explore-compile-replay/main/assets/tested-with-ecr-light.svg" alt="Tested with Explore-Compile-Replay" width="320" height="54"></picture></a>
 ```
 
-En un artículo, una charla o la página de un producto, cita el repositorio: el botón "Cite this repository" de GitHub da la referencia, a partir de [CITATION.cff](../../CITATION.cff). Cada versión se archiva en Zenodo con su propio DOI, y [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) apunta siempre a la última.
+En un artículo, cita el artículo con el [BibTeX de arriba](#paper). Para citar el software, el botón "Cite this repository" de GitHub da la referencia, a partir de [CITATION.cff](../../CITATION.cff). Cada versión se archiva en Zenodo con su propio DOI, y [10.5281/zenodo.24565052](https://doi.org/10.5281/zenodo.24565052) apunta siempre a la última.
 
 Para el código en sí, manda la licencia Apache-2.0: toda copia, fork o paquete del código de ECR, con cambios o sin ellos, debe conservar los archivos [LICENSE](../../LICENSE) y [NOTICE](../../NOTICE). NOTICE nombra ECR y enlaza con este repositorio.
 

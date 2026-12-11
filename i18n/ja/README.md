@@ -200,7 +200,10 @@ ECR は [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-test
 
 ECR はパターンであり、モバイル用のツールではありません。エージェントが使えるシステムなら、どれでも一度探索して、そのあとモデルなしで再生できます。以下は、ECR の上に作れるプロジェクトのアイデアです。どれかをきちんと実装した最初のリポジトリをここに掲載します。新しいアイデアは誰でも提案できます。掲載したプロジェクトは、ここと次のバージョンのリリースノートで、作者とともに名前を挙げてクレジットします。
 
-**ECR で作られたもの：** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)、作者 [pierridotite](https://github.com/pierridotite)。モバイルアプリ向けで、ECR のトレースを書く最初のプロジェクトです。論文ではこのプロジェクトのエージェントが LocalSend を探索し、そこから残した 7 本のトレースはモデルなしで再生できます：[結果](#results-on-localsend)。
+**ECR で作られたもの：**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)、作者 [pierridotite](https://github.com/pierridotite)。モバイルアプリ向けで、ECR のトレースを書く最初のプロジェクトです。論文ではこのプロジェクトのエージェントが LocalSend を探索し、そこから残した 7 本のトレースはモデルなしで再生できます：[結果](#results-on-localsend)。
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)、作者 [pierridotite](https://github.com/pierridotite) と [AntoninR-cmd](https://github.com/AntoninR-cmd)。Web サイト向けで、ペルソナを演じるエージェントがデスクトップとスマートフォンのブラウザでサイトを使い、各経路はモデルなしで CI で再生される Playwright のテストにコンパイルされます。
 
 <details>
 <summary>作れるもののアイデア</summary>

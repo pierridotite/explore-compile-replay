@@ -200,7 +200,10 @@ ECR 是 [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-test
 
 ECR 是一种模式，而不是一个移动端工具：任何智能体能够使用的系统，都可以先探索一次，再在没有模型的情况下重放。下面是一些可以基于它构建的项目创意。最先把其中一个创意认真实现的仓库会被列在这里，任何人都可以提出新的创意。每个被列出的项目都会在这里以及下一个版本的发布说明中署名致谢，并注明作者。
 
-**用 ECR 构建的项目：** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)，作者 [pierridotite](https://github.com/pierridotite)，面向移动应用，是第一个写出 ECR 轨迹的项目。论文中是它的智能体探索了 LocalSend，从中保留的 7 份轨迹在那里无需模型即可重放：[结果](#results-on-localsend)。
+**用 ECR 构建的项目：**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)，作者 [pierridotite](https://github.com/pierridotite)，面向移动应用，是第一个写出 ECR 轨迹的项目。论文中是它的智能体探索了 LocalSend，从中保留的 7 份轨迹在那里无需模型即可重放：[结果](#results-on-localsend)。
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)，作者 [pierridotite](https://github.com/pierridotite) 和 [AntoninR-cmd](https://github.com/AntoninR-cmd)，面向网站：扮演角色的智能体在桌面和手机浏览器中使用网站，每条路径都编译成一个 Playwright 测试，在 CI 中无需模型即可重放。
 
 <details>
 <summary>可以构建的创意</summary>

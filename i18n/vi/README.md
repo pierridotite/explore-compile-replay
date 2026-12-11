@@ -200,7 +200,10 @@ ECR là sự tổng quát hóa của [mobile-agent-testers](https://github.com/p
 
 ECR là một mẫu, không phải một công cụ cho di động: bất kỳ hệ thống nào mà agent dùng được đều có thể được khám phá một lần rồi phát lại mà không cần mô hình. Dưới đây là các ý tưởng dự án để xây dựng trên nó. Những repo đầu tiên hiện thực đúng cách một trong các ý tưởng này sẽ được liệt kê ở đây, và ai cũng có thể đề xuất ý tưởng mới. Mỗi dự án được liệt kê đều được ghi công bằng tên, kèm tác giả, ở đây và trong ghi chú phát hành của phiên bản tiếp theo.
 
-**Được xây dựng với ECR:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), của [pierridotite](https://github.com/pierridotite), cho ứng dụng di động, dự án đầu tiên ghi trace ECR. Các agent của nó đã khám phá LocalSend cho bài báo, và 7 trace được giữ lại từ đó phát lại được ở đó mà không cần mô hình: [kết quả](#results-on-localsend).
+**Được xây dựng với ECR:**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), của [pierridotite](https://github.com/pierridotite), cho ứng dụng di động, dự án đầu tiên ghi trace ECR. Các agent của nó đã khám phá LocalSend cho bài báo, và 7 trace được giữ lại từ đó phát lại được ở đó mà không cần mô hình: [kết quả](#results-on-localsend).
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), của [pierridotite](https://github.com/pierridotite) và [AntoninR-cmd](https://github.com/AntoninR-cmd), cho website. Các agent đóng vai persona dùng một trang web trên trình duyệt máy tính và điện thoại, và mỗi đường đi được biên dịch thành một test Playwright, phát lại trong CI mà không cần mô hình.
 
 <details>
 <summary>Các ý tưởng để xây dựng</summary>

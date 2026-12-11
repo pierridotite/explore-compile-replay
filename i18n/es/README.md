@@ -200,7 +200,10 @@ Varias herramientas ya guardan o reproducen lo que hizo un agente, cada una para
 
 ECR es un patrón, no una herramienta móvil: cualquier sistema que un agente pueda usar se puede explorar una vez y reproducir después sin modelo. Abajo hay ideas de proyectos para construir sobre él. Los primeros repositorios que construyan una de ellas como es debido aparecerán aquí, y cualquiera puede proponer una idea nueva. Cada proyecto listado se acredita por su nombre, con su autor, aquí y en las notas de la siguiente versión.
 
-**Construido con ECR:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), de [pierridotite](https://github.com/pierridotite), para apps móviles, el primer proyecto que escribe trazas ECR. Sus agentes exploraron LocalSend para el artículo, y las 7 trazas conservadas de esas exploraciones se reproducen allí sin modelo: [resultados](#results-on-localsend).
+**Construido con ECR:**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), de [pierridotite](https://github.com/pierridotite), para apps móviles, el primer proyecto que escribe trazas ECR. Sus agentes exploraron LocalSend para el artículo, y las 7 trazas conservadas de esas exploraciones se reproducen allí sin modelo: [resultados](#results-on-localsend).
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), de [pierridotite](https://github.com/pierridotite) y [AntoninR-cmd](https://github.com/AntoninR-cmd), para sitios web. Agentes con personas usan un sitio en navegadores de escritorio y de teléfono, y cada recorrido se compila en un test de Playwright que se reproduce en CI sin modelo.
 
 <details>
 <summary>Ideas para construir</summary>

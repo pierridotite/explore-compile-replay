@@ -200,7 +200,10 @@ Várias ferramentas já guardam ou reexecutam o que um agente fez, cada uma para
 
 O ECR é um padrão, não uma ferramenta móvel: qualquer sistema que um agente consiga usar pode ser explorado uma vez e depois reexecutado sem modelo. Abaixo estão ideias de projetos para construir sobre ele. Os primeiros repositórios que construírem uma delas direito serão listados aqui, e qualquer pessoa pode propor uma ideia nova. Cada projeto listado recebe crédito pelo nome, com o seu autor, aqui e nas notas da próxima versão.
 
-**Construído com o ECR:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), de [pierridotite](https://github.com/pierridotite), para apps móveis, o primeiro projeto que escreve traces do ECR. Os agentes dele exploraram o LocalSend para o artigo, e os 7 traces mantidos dessas explorações são reexecutados lá sem modelo: [resultados](#results-on-localsend).
+**Construído com o ECR:**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), de [pierridotite](https://github.com/pierridotite), para apps móveis, o primeiro projeto que escreve traces do ECR. Os agentes dele exploraram o LocalSend para o artigo, e os 7 traces mantidos dessas explorações são reexecutados lá sem modelo: [resultados](#results-on-localsend).
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), de [pierridotite](https://github.com/pierridotite) e [AntoninR-cmd](https://github.com/AntoninR-cmd), para sites. Agentes com personas usam um site em navegadores de desktop e de celular, e cada percurso é compilado em um teste do Playwright que é reexecutado na CI sem modelo.
 
 <details>
 <summary>Ideias para construir</summary>

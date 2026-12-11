@@ -188,7 +188,10 @@ Several tools already keep or replay what an agent did, each for its own system:
 
 ECR is a pattern, not a mobile tool: any system that an agent can use can be explored once and then replayed with no model. Below are ideas of projects to build on it. The first repositories that build one properly will be listed here, and anyone can propose a new idea. Each listed project is credited by name, with its author, here and in the release notes of the next version.
 
-**Built with ECR:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), by [pierridotite](https://github.com/pierridotite), for mobile apps, the first project that writes ECR traces. Its agents explored LocalSend for the paper, and the 7 traces kept from them replay there with no model: [results](#results-on-localsend).
+**Built with ECR:**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), by [pierridotite](https://github.com/pierridotite), for mobile apps, the first project that writes ECR traces. Its agents explored LocalSend for the paper, and the 7 traces kept from them replay there with no model: [results](#results-on-localsend).
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), by [pierridotite](https://github.com/pierridotite) and [AntoninR-cmd](https://github.com/AntoninR-cmd), for websites. Persona agents use a site in desktop and phone browsers, and each path compiles to a Playwright test that replays in CI with no model.
 
 <details>
 <summary>Ideas to build</summary>

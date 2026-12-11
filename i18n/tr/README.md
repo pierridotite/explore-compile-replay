@@ -200,7 +200,10 @@ Bir ajanın yaptıklarını saklayan ya da yeniden oynatan birkaç araç zaten v
 
 ECR bir kalıptır, bir mobil araç değil: bir ajanın kullanabildiği her sistem bir kez keşfedilip ardından modelsiz yeniden oynatılabilir. Aşağıda onun üzerine kurulabilecek proje fikirleri var. Bunlardan birini düzgün biçimde hayata geçiren ilk depolar burada listelenecek ve herkes yeni bir fikir önerebilir. Listelenen her proje, yazarıyla birlikte adıyla, burada ve bir sonraki sürümün sürüm notlarında anılır.
 
-**ECR ile geliştirilenler:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), [pierridotite](https://github.com/pierridotite) tarafından, mobil uygulamalar için, ECR izleri yazan ilk proje. Makale için LocalSend'i onun ajanları keşfetti ve bu keşiflerden tutulan 7 iz orada modelsiz yeniden oynatılıyor: [sonuçlar](#results-on-localsend).
+**ECR ile geliştirilenler:**
+
+- [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), [pierridotite](https://github.com/pierridotite) tarafından, mobil uygulamalar için, ECR izleri yazan ilk proje. Makale için LocalSend'i onun ajanları keşfetti ve bu keşiflerden tutulan 7 iz orada modelsiz yeniden oynatılıyor: [sonuçlar](#results-on-localsend).
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), [pierridotite](https://github.com/pierridotite) ve [AntoninR-cmd](https://github.com/AntoninR-cmd) tarafından, web siteleri için. Kullanıcı profillerine bürünen ajanlar bir siteyi masaüstü ve telefon tarayıcılarında kullanır; her yol, CI'da modelsiz yeniden oynatılan bir Playwright testine derlenir.
 
 <details>
 <summary>Geliştirilecek fikirler</summary>

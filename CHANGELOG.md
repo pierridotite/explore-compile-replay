@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+An agent can now explore through MCP and get a valid trace back, and the conformance kit now checks behaviour changes (law L6). Every code change of this version comes from [Sahinord](https://github.com/Sahinord) (#15, #18 to #21, #24, #25, #28, #29). Built with ECR so far: [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) by [pierridotite](https://github.com/pierridotite), and [web-agent-testers](https://github.com/pierridotite/web-agent-testers) by [pierridotite](https://github.com/pierridotite) and [AntoninR-cmd](https://github.com/AntoninR-cmd).
+
 - **Conformance kit, law L6**: a case can now supply behaviour changes, a replay of the unchanged artifact on a changed system. The kit checks that it fails the named oracle and that repair refuses it. On the reference adapter L6 now passes. (#20)
 - **Mobile adapter**: `pressKey` also accepts `Tab`, `Escape`, `Power`, `Lock`, `Volume Up` and `Volume Down`, Maestro's own key names. (#19)
 - **Python check of the traces**: `scripts/check-examples.py` validates the example traces with the published JSON Schema, without TypeScript. (#18)

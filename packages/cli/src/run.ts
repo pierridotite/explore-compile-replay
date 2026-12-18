@@ -4,7 +4,8 @@
  *   ecr validate <trace...> [--adapter <module>]
  *   ecr compile <trace...> --adapter <module> [--target <id>] [--out <dir>] [--check]
  *   ecr replay <trace...> --adapter <module> [--target <id>] [--times <n>] [--report <file>]
- *   ecr repair <trace> --adapter <module> --step <id> --action <json> [--target <id>] [--out <dir>]
+ *   ecr repair <trace> --adapter <module> --step <id> --action <json> [--target <id>] [--out <dir>] [--record <file>]
+ *   ecr diff <before> <after> [--repair]
  *   ecr conformance <trace...> --adapter <module> [--network-closed]
  *
  * No command here calls a model. Exploring is done by an agent, through
@@ -21,7 +22,22 @@ import { parseArgs } from "node:util";
 import type { Adapter, Target, TypedTrace } from "../../../spec/contract.ts";
 import { Trace, type Divergence } from "../../../spec/schema.ts";
 import { checkAdapter, conforms, formatReport } from "../../conformance/src/index.ts";
-import { RepairRefused, TraceError, firstBug, oraclesInOrder, outcomeOf, parseTrace, repair as checkAndApply, type Outcome } from "../../core/src/index.ts";
+import {
+  RepairRefused,
+  TraceError,
+  checkNoSecret,
+  checkRepairPolicy,
+  diffTraces,
+  firstBug,
+  formatDiff,
+  hashOracles,
+  oraclesInOrder,
+  outcomeOf,
+  parseTrace,
+  repair as checkAndApply,
+  secretValues,
+  type Outcome,
+} from "../../core/src/index.ts";
 
 export interface Io {
   readonly out: (line: string) => void;
@@ -49,17 +65,24 @@ export const USAGE = `Usage:
       With --times, replay each trace <n> times and say how many replays gave each result.
       With --report, write every replay to <file> as JSON: results, durations, where each one stopped.
       The report holds no message of the system and no parameter value.
-  ecr repair <trace> --adapter <module> --step <id> --action <json> [--target <id>] [--out <dir>]
+  ecr repair <trace> --adapter <module> --step <id> --action <json> [--target <id>] [--out <dir>] [--record <file>]
       Give a new action to the step a replay diverged on. The patch is accepted only if the replay
       then gives what the trace recorded. Writes the trace and its compiled file.
       A failed oracle is never repaired: it is a regression or an intended change, and a person decides.
+      A secret value typed in the action is written as its parameter; a text that contains one is refused.
+      With --record, write the hashes of the trace, the compiled file and the oracles, before and after, as JSON.
+  ecr diff <before> <after> [--repair]
+      Show what changed between two versions of a trace, by step id and oracle id.
+      With --repair, fail unless the change is one new action for one step and nothing else.
   ecr conformance <trace...> --adapter <module> [--network-closed]
       Check the adapter against the seven laws, with these traces.
       With --network-closed, you state that you closed the network around this command. It is checked,
       and law L4 (no model) can then pass.
 
   <module> is a file whose default export is an adapter (see spec/contract.ts).
-  A parameter NAME of a trace takes its value from the environment variable ${PARAM_PREFIX}NAME.`;
+  A parameter NAME of a trace takes its value from the environment variable ${PARAM_PREFIX}NAME.
+  compile and repair refuse to write a trace or a file that holds the value of a secret parameter
+  (when its variable is set) or a text shaped like a credential (law L7).`;
 
 class UsageError extends Error {}
 
@@ -106,6 +129,16 @@ function paramValues(io: Io, trace: AnyTrace): Record<string, string> {
   }
   if (missing.length > 0) throw new UsageError(`Trace ${trace.id} needs these environment variables: ${missing.join(", ")}`);
   return values;
+}
+
+/** The values of the secret parameters that are set in the environment. Compile does not need them, but checks them. */
+function knownSecrets(io: Io, trace: AnyTrace) {
+  const values: Record<string, string> = Object.create(null);
+  for (const param of trace.params) {
+    const value = io.env[PARAM_PREFIX + param.name];
+    if (param.secret && value !== undefined) values[param.name] = value;
+  }
+  return secretValues(trace.params, values);
 }
 
 /** Reads the traces, and reports the ones that are not valid. */
@@ -161,8 +194,16 @@ async function compile(io: Io, paths: readonly string[], options: { adapter?: st
   if (!traces) return 1;
 
   let stale = false;
+  let leaked = false;
   for (const { path, trace } of traces) {
     const artifact = target.compile(trace);
+    const leaks = checkNoSecret(trace, artifact.content, knownSecrets(io, trace));
+    if (leaks.length > 0) {
+      leaked = true;
+      io.err(`SECRET  ${path} (law L7, nothing written)`);
+      for (const leak of leaks) io.err(`      ${leak}`);
+      continue;
+    }
     const dir = resolve(io.cwd, options.out ?? dirname(path));
     const file = join(dir, artifact.path);
     const shown = join(options.out ?? dirname(path), artifact.path);
@@ -180,7 +221,7 @@ async function compile(io: Io, paths: readonly string[], options: { adapter?: st
       io.out(`wrote  ${shown} (${target.id}, ${artifact.sourceMap.length} steps)`);
     }
   }
-  return stale ? 1 : 0;
+  return stale || leaked ? 1 : 0;
 }
 
 /** What `ecr replay --report` writes. Types, ids, numbers and hashes only. */
@@ -278,7 +319,7 @@ async function replay(
 async function repair(
   io: Io,
   paths: readonly string[],
-  options: { adapter?: string; target?: string; out?: string; step?: string; action?: string },
+  options: { adapter?: string; target?: string; out?: string; step?: string; action?: string; record?: string },
 ): Promise<ExitCode> {
   const [path, ...others] = paths;
   if (path === undefined || others.length > 0) throw new UsageError("ecr repair takes one trace file");
@@ -300,8 +341,12 @@ async function repair(
   try {
     const result = await checkAndApply(adapter, target, trace, { stepId: options.step, action }, { params: paramValues(io, trace) });
     // The file is edited in place, one action replaced, so that the change reads as one hunk.
-    const file = readJson(io, path) as { steps: { id: string; action: unknown }[] };
-    for (const step of file.steps) if (step.id === options.step) step.action = action;
+    const original = readJson(io, path);
+    const file = structuredClone(original) as { steps: { id: string; action: unknown }[] };
+    for (const step of file.steps) if (step.id === options.step) step.action = result.action;
+    // The policy is checked again on what is written, not only on what was replayed.
+    const policy = checkRepairPolicy(original, file);
+    if (!policy.ok || policy.stepId !== options.step) throw new RepairRefused("not_a_repair", policy.problems.join("; "));
     writeFileSync(resolve(io.cwd, path), `${JSON.stringify(file, null, 2)}\n`);
     const dir = resolve(io.cwd, options.out ?? dirname(path));
     mkdirSync(dir, { recursive: true });
@@ -309,8 +354,19 @@ async function repair(
 
     io.out(`repaired  ${trace.id}  step ${options.step} (${target.id})`);
     io.out(`      was: ${describe(result.repaired)}`);
+    for (const line of formatDiff(policy.changes)) io.out(`      ${line.replaceAll("\n", "\n      ")}`);
+    for (const entry of result.record.redacted) io.out(`      ${entry.path}: a secret value, written as parameter ${entry.what}`);
+    io.out(`      oracles  sha256:${result.record.oracles.after.slice(0, 16)} unchanged`);
+    io.out(`      trace    sha256:${result.record.trace.before.slice(0, 16)} -> ${result.record.trace.after.slice(0, 16)}`);
+    io.out(`      file     sha256:${result.record.artifact.before.slice(0, 16)} -> ${result.record.artifact.after.slice(0, 16)}`);
     io.out(`      wrote ${path}`);
     io.out(`      wrote ${join(options.out ?? dirname(path), result.artifact.path)}`);
+    if (options.record !== undefined) {
+      const recordFile = resolve(io.cwd, options.record);
+      mkdirSync(dirname(recordFile), { recursive: true });
+      writeFileSync(recordFile, `${JSON.stringify(result.record, null, 2)}\n`);
+      io.out(`      wrote ${options.record}`);
+    }
     return 0;
   } catch (error) {
     if (!(error instanceof RepairRefused)) throw error;
@@ -319,6 +375,36 @@ async function repair(
     for (const divergence of error.divergences) io.err(`      ${describe(divergence)}`);
     return 1;
   }
+}
+
+async function diff(io: Io, paths: readonly string[], options: { repair: boolean }): Promise<ExitCode> {
+  if (paths.length !== 2) throw new UsageError("ecr diff takes two trace files: the old one, then the new one");
+  const [beforePath, afterPath] = paths as [string, string];
+  const parsed = [beforePath, afterPath].map((path) => ({ path, result: Trace.safeParse(readJson(io, path)) }));
+  for (const { path, result } of parsed) {
+    if (!result.success) {
+      io.err(`FAIL  ${path}`);
+      for (const issue of result.error.issues) io.err(`      ${issue.path.join(".")}: ${issue.message}`);
+    }
+  }
+  if (parsed.some(({ result }) => !result.success)) return 1;
+  const [before, after] = parsed.map(({ result }) => result.data!) as [Trace, Trace];
+
+  const changes = diffTraces(before, after);
+  io.out(`${beforePath} -> ${afterPath}: ${changes.length} change${changes.length === 1 ? "" : "s"}`);
+  for (const line of formatDiff(changes)) io.out(`  ${line.replaceAll("\n", "\n  ")}`);
+  const oracles = [hashOracles(before), hashOracles(after)];
+  io.out(oracles[0] === oracles[1] ? `oracles  sha256:${oracles[0]!.slice(0, 16)} unchanged` : `oracles  sha256:${oracles[0]!.slice(0, 16)} -> ${oracles[1]!.slice(0, 16)} CHANGED`);
+  if (!options.repair) return 0;
+
+  const policy = checkRepairPolicy(before, after);
+  if (policy.ok) {
+    io.out(`repair   ok: one new action for step ${policy.stepId}, nothing else changed`);
+    return 0;
+  }
+  io.err("repair   REFUSED: this change is not a repair");
+  for (const problem of policy.problems) io.err(`      ${problem}`);
+  return 1;
 }
 
 async function conformance(io: Io, paths: readonly string[], options: { adapter?: string; networkClosed: boolean }): Promise<ExitCode> {
@@ -345,6 +431,8 @@ export async function run(argv: readonly string[], io: Io): Promise<ExitCode> {
         action: { type: "string" },
         times: { type: "string" },
         report: { type: "string" },
+        record: { type: "string" },
+        repair: { type: "boolean", default: false },
         check: { type: "boolean", default: false },
         "network-closed": { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
@@ -355,7 +443,7 @@ export async function run(argv: readonly string[], io: Io): Promise<ExitCode> {
       io.out(USAGE);
       return command === undefined && !values.help ? 2 : 0;
     }
-    if (!["validate", "compile", "replay", "repair", "conformance"].includes(command)) throw new UsageError(`Unknown command "${command}"`);
+    if (!["validate", "compile", "replay", "repair", "diff", "conformance"].includes(command)) throw new UsageError(`Unknown command "${command}"`);
     if (paths.length === 0) throw new UsageError(`ecr ${command} needs at least one trace file`);
 
     const options = {
@@ -364,6 +452,7 @@ export async function run(argv: readonly string[], io: Io): Promise<ExitCode> {
       ...(values.out === undefined ? {} : { out: values.out }),
     };
     if (command === "validate") return await validate(io, paths, values.adapter);
+    if (command === "diff") return await diff(io, paths, { repair: values.repair });
     if (command === "compile") return await compile(io, paths, { ...options, check: values.check });
     if (command === "replay") {
       return await replay(io, paths, {
@@ -377,6 +466,7 @@ export async function run(argv: readonly string[], io: Io): Promise<ExitCode> {
         ...options,
         ...(values.step === undefined ? {} : { step: values.step }),
         ...(values.action === undefined ? {} : { action: values.action }),
+        ...(values.record === undefined ? {} : { record: values.record }),
       });
     }
     return await conformance(io, paths, { ...options, networkClosed: values["network-closed"] });

@@ -104,7 +104,15 @@ FAIL  anna-first-item (node-test, 92 ms)
 $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/moved-adapter.ts --step s3 --action '{"kind":"toggleAt","index":0}'
 repaired  anna-first-item  step s3 (node-test)
       was: target_not_found  step s3: No item titled "Buy bread"
+      ~ steps[s3].action
+          was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+          now: {"index":0,"kind":"toggleAt"}
+      oracles  sha256:d340f7083c6535be unchanged
+      trace    sha256:bdb80b32bf5017f4 -> 34a5626c6852f2f7
+      file     sha256:e334c7dd3714f162 -> 637360dff3e6492b
 ```
+
+書き込む前に、`ecr repair` は結果をもう一度確かめます。新しいトレースと古いトレースの違いが 1 つの操作だけであること、そしてすべてのチェックのハッシュが前と同じであることです。`--record <file>` を付けると、トレース、コンパイルされたファイル、チェック、再生の結果について、前と後のハッシュを JSON で書き出します。この記録にはシステムのメッセージもパラメータの値も入りません。
 
 パッチは 1 つのステップと 1 つの操作だけを持ちます。チェックを名指しする方法がないので、チェックを削除したり弱めたりできません。間違った項目にチェックを入れる（`"index": 1`）とステップは通りますが、チェック `done` が壊れ、拒否されます。そして再生がチェックで壊れたときは、何も受け入れられません：
 
@@ -113,6 +121,25 @@ $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/drifted
 REFUSED  anna-first-item  step s1 (oracle_failed)
       Oracle not-done-yet failed. A failed oracle is never repaired: it is a regression or an intended change, and a person decides
 ```
+
+修復を提案するエージェントは画面を見ているので、そこで見た秘密を入力してしまうことがあります。操作のテキストが秘密パラメータの値と同じなら、そのパラメータ `{"param": "PRIVATE_NOTE"}` として書き込まれます。値を含むだけのテキストは拒否され、認証情報の形をしたテキスト（GitHub トークン、API キー、秘密鍵）も拒否されます。`ecr compile` もファイルを書く前に同じものを拒否します。秘密の値がわかるのは、その `ECR_PARAM_` 変数が設定されているときだけです。
+
+### プルリクエストで修復を確かめる
+
+修復されたトレースはプルリクエストでリポジトリに入ります。`ecr diff` は変わった箇所をステップ id とチェック id で示し、`--repair` を付けると、変更が 1 つのステップへの新しい操作 1 つだけでない限り失敗します。変更を書いたのが `ecr repair` でも、エージェントでも、人でも同じです：
+
+```text
+$ git show main:$TRACE > /tmp/old.trace.json
+$ pnpm ecr diff /tmp/old.trace.json $TRACE --repair
+/tmp/old.trace.json -> packages/adapter-fixture/examples/anna-first-item.trace.json: 1 change
+  ~ steps[s3].action
+      was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+      now: {"index":0,"kind":"toggleAt"}
+oracles  sha256:d340f7083c6535be unchanged
+repair   ok: one new action for step s3, nothing else changed
+```
+
+チェックを削除または編集する変更、ステップを追加または移動する変更、ペルソナを変える変更は、`a check or a step changed: steps[s3].checkpoints[done]` のように各変更のパスを示して失敗します。その変更は正しいかもしれませんが、修復ではありません。人がレビューします。
 
 <a name="a-bug-is-a-test-too"></a>
 

@@ -54,10 +54,14 @@ The kit checks locality on compiled files: it gives each step the action of anot
 
 For the behaviour check, a `ConformanceCase` can supply `behaviourChanges` (see [`packages/conformance`](../packages/conformance/README.md)). Each names a target, a replay function that runs the unchanged artifact on a changed system, the previously passing oracle that must fail, and a valid action proposal. The kit checks the failure, then calls the real repair function and requires an `oracle_failed` refusal for the same step and oracle. The reference report supplies a system where new items start ticked.
 
+Repair also checks its own result, in [`packages/core`](../packages/core/src/repair.ts), not only the shape of the proposal. The patched trace must differ from the old one by one action and nothing else (`checkRepairPolicy`), and the hash of its oracles, each with its step, must be the same as before (`hashOracles`). An accepted repair returns a record of hashes before and after: the trace, the compiled file, the oracles. `ecr diff --repair` applies the same policy to two versions of a trace file, so CI can check a repair in a pull request whoever wrote it.
+
 L6 passes only when both checks cover every trace/target pair. Missing behaviour checks or unexercised locality are reported as partial; a failed check fails the law. Supplied cases are representative injections, not an exhaustive proof over every possible change.
 
 ## L7. No secret
 
 Neither the trace nor the artifact contains a secret value. A secret appears by name only, and its value is supplied at replay time.
 
-**Check.** Explore with marked secret values, then search the trace and the artifact for them.
+This is enforced before anything is written, at three points: recording an exploration, compiling, and repairing. A literal equal to the value of a secret parameter is written as a reference to that parameter. A literal that contains such a value, or that has the shape of a well-known credential (private key, GitHub, Anthropic, OpenAI-style, AWS, Slack, Google API key, JSON Web Token), is refused. A refusal names the place and the parameter or shape, never the value. Values shorter than 4 characters are only matched as a whole literal. See [`packages/core/src/secrets.ts`](../packages/core/src/secrets.ts).
+
+**Check.** Explore with marked secret values, then search the trace and the artifact for them, and for credential shapes.

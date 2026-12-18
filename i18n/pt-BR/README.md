@@ -180,7 +180,7 @@ O que conta contra o ECR: um trace não é estável e falha 3 reexecuções de 2
 
 ## Onde está
 
-- **Funciona hoje:** o comando `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), um adaptador de referência e um adaptador móvel que compila para fluxos do Maestro. Medido no LocalSend, em emuladores Android: reexecuções sem modelo e reparos que o `ecr repair` verificou no dispositivo.
+- **Funciona hoje:** o comando `ecr` (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), um adaptador de referência e um adaptador móvel que compila para fluxos do Maestro. Medido no LocalSend, em emuladores Android: reexecuções sem modelo e reparos que o `ecr repair` verificou no dispositivo.
 - **Lançado:** em 26 de novembro de 2026, a versão 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) e o preprint do artigo ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), ambos no Zenodo.
 - **Desde a 0.1.0:** a lei L6 agora passa no adaptador de referência, um primeiro servidor MCP permite que um agente explore o adaptador de referência e receba um trace válido, e os traces de exemplo podem ser verificados em Python. Vieram em 9 pull requests de [Sahinord](https://github.com/Sahinord), o primeiro contribuidor externo. Detalhes: [CHANGELOG.md](../../CHANGELOG.md).
 - **Ainda não:** iOS, um pacote no npm.

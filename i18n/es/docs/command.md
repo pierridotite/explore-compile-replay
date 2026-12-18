@@ -104,7 +104,15 @@ Un agente, o tú, mira el sistema y propone otra acción para ese paso. `ecr rep
 $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/moved-adapter.ts --step s3 --action '{"kind":"toggleAt","index":0}'
 repaired  anna-first-item  step s3 (node-test)
       was: target_not_found  step s3: No item titled "Buy bread"
+      ~ steps[s3].action
+          was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+          now: {"index":0,"kind":"toggleAt"}
+      oracles  sha256:d340f7083c6535be unchanged
+      trace    sha256:bdb80b32bf5017f4 -> 34a5626c6852f2f7
+      file     sha256:e334c7dd3714f162 -> 637360dff3e6492b
 ```
+
+Antes de escribir, `ecr repair` vuelve a comprobar el resultado: la nueva traza difiere de la anterior en una acción y nada más, y cada comprobación tiene el mismo hash que antes. Con `--record <archivo>`, escribe esos hashes, antes y después, en JSON: la traza, el archivo compilado, las comprobaciones y el resultado de la reproducción. El registro no contiene ningún mensaje del sistema ni ningún valor de parámetro.
 
 Un parche contiene un paso y una acción. No puede eliminar ni debilitar una comprobación, porque no tiene forma de nombrar ninguna. Marcar el elemento equivocado (`"index": 1`) supera el paso, rompe la comprobación `done` y se rechaza. Y cuando la reproducción se rompe en una comprobación, no se acepta nada en absoluto:
 
@@ -113,6 +121,25 @@ $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/drifted
 REFUSED  anna-first-item  step s1 (oracle_failed)
       Oracle not-done-yet failed. A failed oracle is never repaired: it is a regression or an intended change, and a person decides
 ```
+
+Un agente que propone una reparación ve la pantalla, y puede escribir un secreto que vio en ella. Un texto de la acción igual al valor de un parámetro secreto se escribe como ese parámetro, `{"param": "PRIVATE_NOTE"}`. Un texto que solo lo contiene se rechaza, igual que un texto con forma de credencial (un token de GitHub, una clave de API, una clave privada). `ecr compile` rechaza lo mismo antes de escribir un archivo. Solo conoce el valor de un secreto cuando su variable `ECR_PARAM_` está definida.
+
+### Comprobar una reparación en una pull request
+
+Una traza reparada llega al repositorio en una pull request. `ecr diff` muestra lo que cambió, por id de paso y id de comprobación, y `--repair` falla salvo que el cambio sea una nueva acción para un paso y nada más. Da igual quién escribió el cambio, `ecr repair`, un agente o una persona:
+
+```text
+$ git show main:$TRACE > /tmp/old.trace.json
+$ pnpm ecr diff /tmp/old.trace.json $TRACE --repair
+/tmp/old.trace.json -> packages/adapter-fixture/examples/anna-first-item.trace.json: 1 change
+  ~ steps[s3].action
+      was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+      now: {"index":0,"kind":"toggleAt"}
+oracles  sha256:d340f7083c6535be unchanged
+repair   ok: one new action for step s3, nothing else changed
+```
+
+Un cambio que elimina o edita una comprobación, añade o mueve un paso, o cambia la persona falla con la ruta de cada cambio, como `a check or a step changed: steps[s3].checkpoints[done]`. Ese cambio puede ser correcto, pero no es una reparación: lo revisa una persona.
 
 <a name="a-bug-is-a-test-too"></a>
 

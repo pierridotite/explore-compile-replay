@@ -180,7 +180,7 @@ ECR'nin aleyhine olanlar: bir iz kararlı değil ve bir Geri basışının hemen
 
 ## Şu anki durum
 
-- **Bugün çalışan:** `ecr` komutu (`validate`, `compile`, `replay`, `repair`, `conformance`), bir referans adaptör ve Maestro akışlarına derleyen bir mobil adaptör. LocalSend'de, Android emülatörlerinde ölçüldü: model kullanmayan yeniden oynatmalar ve `ecr repair`'in cihaz üzerinde denetlediği onarımlar.
+- **Bugün çalışan:** `ecr` komutu (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), bir referans adaptör ve Maestro akışlarına derleyen bir mobil adaptör. LocalSend'de, Android emülatörlerinde ölçüldü: model kullanmayan yeniden oynatmalar ve `ecr repair`'in cihaz üzerinde denetlediği onarımlar.
 - **Yayımlandı:** 26 Kasım 2026'da 0.1.0 sürümü ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) ve makalenin ön baskısı ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), ikisi de Zenodo'da.
 - **0.1.0'dan beri:** L6 yasası artık referans adaptörde geçiyor, ilk MCP sunucusu bir ajanın referans adaptörü keşfetmesini ve geçerli bir iz almasını sağlıyor ve örnek izler Python ile denetlenebiliyor. Bunlar ilk dış katkıcı [Sahinord](https://github.com/Sahinord)'un 9 pull request'iyle geldi. Ayrıntılar: [CHANGELOG.md](../../CHANGELOG.md).
 - **Henüz yok:** iOS, npm'de bir paket.

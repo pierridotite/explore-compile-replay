@@ -10,6 +10,7 @@
 import { createHash } from "node:crypto";
 import type { Adapter, TypedOracle, TypedTrace } from "../../../spec/contract.ts";
 import { TRACE_SCHEMA, Trace, type CompiledArtifact, type Param, type Persona, type ReplayResult } from "../../../spec/schema.ts";
+import { checkNoSecret, redactSecrets, secretValues, type SecretFinding } from "./secrets.ts";
 
 /** JSON with sorted object keys, so that equal values give equal bytes. */
 export function canonicalJson(value: unknown): string {
@@ -133,15 +134,21 @@ export interface RecordInput<A, O> {
  * of an agent or a person. An oracle that fails while exploring is never
  * recorded as a guard: the exploration stops with an error. To record a
  * bug, declare the oracle with `observed: "failed"`: it must then be false.
+ *
+ * Law L7 is enforced here, before the trace exists: a literal equal to the
+ * value of a secret parameter is written as a reference to it, and a
+ * literal that contains such a value, or looks like a credential, stops
+ * the exploration.
  */
 export async function record<State, A, O>(
   adapter: Adapter<State, A, O>,
-  input: RecordInput<A, O>,
+  raw: RecordInput<A, O>,
 ): Promise<TypedTrace<A, O>> {
-  const values = input.values ?? {};
-  const invariants = input.invariants ?? [];
-  const settle = input.settle ?? { attempts: 20, delayMs: 50 };
+  const values = raw.values ?? {};
+  const settle = raw.settle ?? { attempts: 20, delayMs: 50 };
   const { driver } = adapter;
+  const input = redactExploration(raw, secretValues(raw.params ?? [], values));
+  const invariants = input.invariants ?? [];
 
   for (const step of input.steps) adapter.actions.parse(step.action);
   for (const oracle of [...invariants, ...input.steps.flatMap((step) => step.checkpoints ?? [])]) {
@@ -197,7 +204,31 @@ export async function record<State, A, O>(
       ...(input.agent === undefined ? {} : { agent: input.agent }),
     },
   });
+  const leaks = checkNoSecret(trace, undefined, secretValues(trace.params, values));
+  if (leaks.length > 0) throw new ExplorationError(`Law L7: ${leaks.join("; ")}. Use a secret parameter instead`);
   return trace as unknown as TypedTrace<A, O>;
+}
+
+/** The exploration with every secret value typed as a literal written as its parameter. Throws on what cannot be. */
+function redactExploration<A, O>(input: RecordInput<A, O>, secrets: ReturnType<typeof secretValues>): RecordInput<A, O> {
+  if (secrets.length === 0) return input;
+  const leaks: SecretFinding[] = [];
+  const clean = <T>(value: T, path: string): T => {
+    const result = redactSecrets(value, secrets, path);
+    leaks.push(...result.leaks);
+    return result.value;
+  };
+  const oracles = (list: readonly { readonly check: O }[] | undefined, path: string) =>
+    list?.map((oracle, index) => ({ ...oracle, check: clean(oracle.check, `${path}.${index}.check`) }));
+  const steps = input.steps.map((step, index) => {
+    const checkpoints = oracles(step.checkpoints, `steps.${index}.checkpoints`);
+    return { ...step, action: clean(step.action, `steps.${index}.action`), ...(checkpoints === undefined ? {} : { checkpoints }) };
+  });
+  const invariants = oracles(input.invariants, "invariants");
+  if (leaks.length > 0) {
+    throw new ExplorationError(`Law L7: ${leaks.map((leak) => `${leak.what} at ${leak.path}`).join("; ")}. Use a secret parameter instead`);
+  }
+  return { ...input, steps, ...(invariants === undefined ? {} : { invariants }) } as RecordInput<A, O>;
 }
 
 /** A trace that does not fit the schema, or the vocabularies of its adapter. */
@@ -296,4 +327,6 @@ export function outcomeOf(trace: OraclePlan, result: ReplayResult): Outcome {
   return stoppedOnBug ? "known_bug" : "fail";
 }
 
+export * from "./diff.ts";
 export * from "./repair.ts";
+export * from "./secrets.ts";

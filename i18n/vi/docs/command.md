@@ -104,7 +104,15 @@ Một agent, hoặc chính bạn, xem hệ thống và đề xuất một hành 
 $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/moved-adapter.ts --step s3 --action '{"kind":"toggleAt","index":0}'
 repaired  anna-first-item  step s3 (node-test)
       was: target_not_found  step s3: No item titled "Buy bread"
+      ~ steps[s3].action
+          was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+          now: {"index":0,"kind":"toggleAt"}
+      oracles  sha256:d340f7083c6535be unchanged
+      trace    sha256:bdb80b32bf5017f4 -> 34a5626c6852f2f7
+      file     sha256:e334c7dd3714f162 -> 637360dff3e6492b
 ```
+
+Trước khi ghi, `ecr repair` kiểm tra lại kết quả: trace mới chỉ khác trace cũ ở một hành động và không gì khác, và mọi kiểm tra có cùng hash như trước. Với `--record <file>`, nó ghi các hash này, trước và sau, dưới dạng JSON: trace, file đã biên dịch, các kiểm tra và kết quả của lần phát lại. Bản ghi không chứa thông điệp nào của hệ thống và không chứa giá trị tham số nào.
 
 Một bản vá chứa một bước và một hành động. Nó không thể xóa hay làm yếu một kiểm tra, vì nó không có cách nào để gọi tên một kiểm tra. Đánh dấu nhầm mục (`"index": 1`) vượt qua được bước, làm hỏng kiểm tra `done`, và bị từ chối. Và khi lần phát lại hỏng ở một kiểm tra, không có gì được chấp nhận cả:
 
@@ -113,6 +121,25 @@ $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/drifted
 REFUSED  anna-first-item  step s1 (oracle_failed)
       Oracle not-done-yet failed. A failed oracle is never repaired: it is a regression or an intended change, and a person decides
 ```
+
+Một agent đề xuất sửa chữa nhìn thấy màn hình, và có thể gõ lại một bí mật nó đã thấy ở đó. Một văn bản của hành động bằng đúng giá trị của một tham số bí mật được ghi thành tham số đó, `{"param": "PRIVATE_NOTE"}`. Một văn bản chỉ chứa giá trị đó bị từ chối, và một văn bản có dạng thông tin xác thực (một token GitHub, một khóa API, một khóa riêng) cũng vậy. `ecr compile` từ chối những thứ đó trước khi ghi file. Nó chỉ biết giá trị của một bí mật khi biến `ECR_PARAM_` của bí mật đó được đặt.
+
+### Kiểm tra một bản sửa trong pull request
+
+Một trace đã sửa vào repository qua một pull request. `ecr diff` cho thấy những gì đã thay đổi, theo id của bước và id của kiểm tra, và `--repair` thất bại trừ khi thay đổi là một hành động mới cho một bước và không gì khác. Ai viết thay đổi cũng vậy, `ecr repair`, một agent hay một người:
+
+```text
+$ git show main:$TRACE > /tmp/old.trace.json
+$ pnpm ecr diff /tmp/old.trace.json $TRACE --repair
+/tmp/old.trace.json -> packages/adapter-fixture/examples/anna-first-item.trace.json: 1 change
+  ~ steps[s3].action
+      was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+      now: {"index":0,"kind":"toggleAt"}
+oracles  sha256:d340f7083c6535be unchanged
+repair   ok: one new action for step s3, nothing else changed
+```
+
+Một thay đổi xóa hoặc sửa một kiểm tra, thêm hoặc di chuyển một bước, hoặc đổi persona sẽ thất bại kèm đường dẫn của từng thay đổi, ví dụ `a check or a step changed: steps[s3].checkpoints[done]`. Thay đổi đó có thể đúng, nhưng nó không phải là một bản sửa: một người sẽ xem xét nó.
 
 <a name="a-bug-is-a-test-too"></a>
 

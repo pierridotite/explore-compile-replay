@@ -180,7 +180,7 @@ Những điểm bất lợi cho ECR: một trace không ổn định, thất b�
 
 ## Tiến độ hiện tại
 
-- **Đã chạy được:** lệnh `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), một adapter tham chiếu, và một adapter di động biên dịch ra flow Maestro. Đã đo trên LocalSend, trên trình giả lập Android: phát lại không dùng mô hình, và các lần sửa được `ecr repair` kiểm tra ngay trên thiết bị.
+- **Đã chạy được:** lệnh `ecr` (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), một adapter tham chiếu, và một adapter di động biên dịch ra flow Maestro. Đã đo trên LocalSend, trên trình giả lập Android: phát lại không dùng mô hình, và các lần sửa được `ecr repair` kiểm tra ngay trên thiết bị.
 - **Đã phát hành:** ngày 26 tháng 11 năm 2026, phiên bản 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) và bản preprint của bài báo ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), cả hai đều trên Zenodo.
 - **Từ bản 0.1.0:** luật L6 nay đạt trên adapter tham chiếu, một máy chủ MCP đầu tiên cho phép agent khám phá adapter tham chiếu và nhận lại một trace hợp lệ, và các trace mẫu có thể được kiểm tra bằng Python. Những phần này đến từ 9 pull request của [Sahinord](https://github.com/Sahinord), người đóng góp bên ngoài đầu tiên. Chi tiết: [CHANGELOG.md](../../CHANGELOG.md).
 - **Chưa có:** iOS, gói trên npm.

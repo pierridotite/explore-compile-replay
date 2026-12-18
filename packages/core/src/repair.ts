@@ -10,11 +10,21 @@
  * cannot remove or weaken an oracle: it has no way to name one. It is
  * accepted only if the replay then gives what the trace recorded.
  *
+ * The policy is also checked on the result, not only assumed from the
+ * shape of a proposal: the patched trace must differ from the old one by
+ * one action and nothing else (`checkRepairPolicy`), its oracles must hash
+ * the same, and neither the trace nor the compiled file may hold a secret
+ * (law L7). An accepted repair comes with a record of hashes, before and
+ * after, that a reviewer or CI can check again.
+ *
  * Status: draft.
  */
 import type { Adapter, ReplayOptions, Target, TypedTrace } from "../../../spec/contract.ts";
 import type { CompiledArtifact, Divergence, ReplayResult } from "../../../spec/schema.ts";
-import { firstBug, outcomeOf, type Outcome } from "./index.ts";
+import { createHash } from "node:crypto";
+import { checkRepairPolicy, hashOracles } from "./diff.ts";
+import { firstBug, hashTrace, outcomeOf, type Outcome } from "./index.ts";
+import { SecretError, checkNoSecret, redactSecrets, secretValues, type SecretFinding } from "./secrets.ts";
 
 /** A new action for the step that diverged. */
 export interface RepairProposal<A> {
@@ -33,6 +43,10 @@ export type RefusalReason =
   | "invalid_action"
   /** The compiled file changed outside the range of the step. */
   | "not_local"
+  /** The patched trace differs from the old one by more than one action, or its oracles changed. */
+  | "not_a_repair"
+  /** The proposed action, the trace or the compiled file would hold a secret value (law L7). */
+  | "secret"
   /** With the new action, the replay still does not give what the trace recorded. */
   | "still_diverges";
 
@@ -49,6 +63,30 @@ export class RepairRefused extends Error {
   }
 }
 
+/** What an accepted repair changed, as hashes. Holds no value of the system and no parameter value. */
+export interface RepairRecord {
+  readonly schema: typeof REPAIR_RECORD_SCHEMA;
+  readonly traceId: string;
+  readonly stepId: string;
+  /** What the replay reported on that step before the patch. */
+  readonly divergence: { readonly type: Divergence["type"]; readonly stepId: string };
+  /** SHA-256 of the canonical JSON of the trace. */
+  readonly trace: { readonly before: string; readonly after: string };
+  /** SHA-256 of the compiled file. */
+  readonly artifact: { readonly before: string; readonly after: string };
+  /** SHA-256 of every oracle with its step. Equal before and after, or the repair is refused. */
+  readonly oracles: { readonly before: string; readonly after: string };
+  readonly replay: { readonly before: Outcome; readonly after: Outcome };
+  /** Literals of the proposal that equalled a secret value and now name their parameter. */
+  readonly redacted: readonly SecretFinding[];
+}
+
+export const REPAIR_RECORD_SCHEMA = "ecr.repair/0" as const;
+
+function sha256(text: string): string {
+  return createHash("sha256").update(text).digest("hex");
+}
+
 export interface Repair<A, O> {
   /** The trace with the new action. Everything else is the same object as before. */
   readonly trace: TypedTrace<A, O>;
@@ -57,6 +95,9 @@ export interface Repair<A, O> {
   readonly repaired: Divergence;
   /** The replay of the patched artifact. */
   readonly after: ReplayResult;
+  /** The action as it is written: a secret value typed in the proposal names its parameter instead. */
+  readonly action: A;
+  readonly record: RepairRecord;
 }
 
 function rangeText(artifact: CompiledArtifact, stepId: string): string | undefined {
@@ -140,11 +181,30 @@ export async function repair<State, A, O>(
     );
   }
 
-  const parsed = adapter.actions.safeParse(proposal.action);
+  // Law L7 before anything else is built: an agent that saw a secret on the screen may type it back.
+  const secrets = secretValues(trace.params, options.params);
+  const redaction = redactSecrets(proposal.action, secrets, "action");
+  if (redaction.leaks.length > 0) {
+    throw new RepairRefused(
+      "secret",
+      `The proposed action holds ${redaction.leaks.map((leak) => `${leak.what} at ${leak.path}`).join(", ")}. Name a secret parameter instead`,
+    );
+  }
+  const action = redaction.value;
+
+  const parsed = adapter.actions.safeParse(action);
   if (!parsed.success) {
     throw new RepairRefused("invalid_action", `The proposed action is not in the vocabulary of ${adapter.id}: ${parsed.error.issues.map((issue) => issue.message).join("; ")}`);
   }
-  const patched = withAction(trace, proposal);
+  const patched = withAction(trace, { stepId: proposal.stepId, action });
+
+  const policy = checkRepairPolicy(trace, patched);
+  // A proposal equal to the old action changes nothing: the replay above already says it diverges.
+  const unchanged = policy.changes.length === 0;
+  if (!unchanged && (!policy.ok || policy.stepId !== proposal.stepId)) throw new RepairRefused("not_a_repair", policy.problems.join("; "));
+  const oraclesBefore = hashOracles(trace);
+  const oraclesAfter = hashOracles(patched);
+  if (oraclesBefore !== oraclesAfter) throw new RepairRefused("not_a_repair", "The oracles of the patched trace do not hash the same as before");
   let after: CompiledArtifact;
   try {
     after = target.compile(patched);
@@ -154,6 +214,8 @@ export async function repair<State, A, O>(
 
   const problems = checkPatchLocality(before, after, proposal.stepId);
   if (problems.length > 0) throw new RepairRefused("not_local", problems.join("; "));
+  const leaks = checkNoSecret(patched, after.content, secrets);
+  if (leaks.length > 0) throw new RepairRefused("secret", new SecretError(leaks).message);
 
   const result = await target.replay(after, options);
   if (outcomeOf(patched, result) !== expected) {
@@ -165,5 +227,16 @@ export async function repair<State, A, O>(
       result.divergences,
     );
   }
-  return { trace: patched, artifact: after, repaired: divergence, after: result };
+  const record: RepairRecord = {
+    schema: REPAIR_RECORD_SCHEMA,
+    traceId: trace.id,
+    stepId: proposal.stepId,
+    divergence: { type: divergence.type, stepId: divergence.stepId },
+    trace: { before: hashTrace(trace), after: hashTrace(patched) },
+    artifact: { before: sha256(before.content), after: sha256(after.content) },
+    oracles: { before: oraclesBefore, after: oraclesAfter },
+    replay: { before: outcome, after: expected },
+    redacted: redaction.redacted,
+  };
+  return { trace: patched, artifact: after, repaired: divergence, after: result, action, record };
 }

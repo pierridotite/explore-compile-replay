@@ -115,21 +115,21 @@ test("concurrent tool calls are serialized into the same exploration", async (t)
   assert.deepEqual(trace.steps.map((step) => step.id), ["s1", "s2", "s3"]);
 });
 
-test("failed actions discard the session, and secrets cannot be returned in a trace", async (t) => {
+test("failed actions discard the session, and a secret typed as a literal is written as its parameter", async (t) => {
   const { client } = await connect(t);
   await start(client);
   await fails(client, "do_action", { id: "bad", action: { kind: "remove", title: "missing" } }, /not found|No item|No todo|no item|no todo/);
   await fails(client, "finish_exploration", {}, /Start an exploration/);
   await start(client, { params: [{ name: "PRIVATE", secret: true }] });
   await call(client, "do_action", { id: "s1", action: { kind: "add", title: values.PRIVATE } });
-  const result = await client.callTool({ name: "finish_exploration", arguments: {} });
-  assert.equal(result.isError, true);
-  assert.equal(JSON.stringify(result).includes(values.PRIVATE), false);
+  const finished = await call(client, "finish_exploration");
+  assert.equal(JSON.stringify(finished).includes(values.PRIVATE), false);
+  assert.deepEqual((finished.trace as { steps: { action: unknown }[] }).steps[0]!.action, { kind: "add", title: { param: "PRIVATE" } });
   await start(client, { id: "fresh" });
 });
 
 
-test("escaped secret literals and secret object keys are refused before returning a trace", async (t) => {
+test("escaped secret literals are written as their parameter, and secret object keys are refused", async (t) => {
   for (const secret of ['quote"inside', "slash\\inside", "line\nbreak"]) {
     for (const place of ["title", "context key"]) {
       await t.test(`${place}: ${JSON.stringify(secret)}`, async (t) => {
@@ -139,7 +139,13 @@ test("escaped secret literals and secret object keys are refused before returnin
           ...(place === "context key" ? { persona: { ...persona, context: { [secret]: "metadata" } } } : {}),
         });
         await call(client, "do_action", { id: "s1", action: { kind: "add", title: place === "title" ? secret : "Bread" } });
-        await fails(client, "finish_exploration", {}, /marked secret/);
+        if (place === "context key") {
+          await fails(client, "finish_exploration", {}, /Law L7: the trace holds the value of PRIVATE at persona\.context/);
+          return;
+        }
+        const finished = await call(client, "finish_exploration");
+        assert.equal(JSON.stringify(finished).includes(secret), false);
+        assert.deepEqual((finished.trace as { steps: { action: unknown }[] }).steps[0]!.action, { kind: "add", title: { param: "PRIVATE" } });
       });
     }
   }

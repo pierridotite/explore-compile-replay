@@ -104,7 +104,15 @@ Sisteme bir ajan ya da siz bakıp o adım için başka bir eylem önerirsiniz. K
 $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/moved-adapter.ts --step s3 --action '{"kind":"toggleAt","index":0}'
 repaired  anna-first-item  step s3 (node-test)
       was: target_not_found  step s3: No item titled "Buy bread"
+      ~ steps[s3].action
+          was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+          now: {"index":0,"kind":"toggleAt"}
+      oracles  sha256:d340f7083c6535be unchanged
+      trace    sha256:bdb80b32bf5017f4 -> 34a5626c6852f2f7
+      file     sha256:e334c7dd3714f162 -> 637360dff3e6492b
 ```
+
+Yazmadan önce `ecr repair` sonucu bir kez daha kontrol eder: yeni iz eskisinden yalnızca bir eylemle ayrılır, başka hiçbir şeyle değil, ve her kontrolün hash'i öncekiyle aynıdır. `--record <dosya>` ile bu hash'leri, önce ve sonra, JSON olarak yazar: iz, derlenmiş dosya, kontroller ve yeniden oynatmanın sonucu. Kayıt sistemin hiçbir mesajını ve hiçbir parametre değerini içermez.
 
 Bir yama bir adım ve bir eylem içerir. Bir kontrolü silemez ya da zayıflatamaz, çünkü bir kontrolü adlandırmanın hiçbir yolu yoktur. Yanlış öğeyi işaretlemek (`"index": 1`) adımı geçer, `done` kontrolünü bozar ve reddedilir. Yeniden oynatma bir kontrolde kırıldığında ise hiçbir şey kabul edilmez:
 
@@ -113,6 +121,25 @@ $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/drifted
 REFUSED  anna-first-item  step s1 (oracle_failed)
       Oracle not-done-yet failed. A failed oracle is never repaired: it is a regression or an intended change, and a person decides
 ```
+
+Onarım öneren bir ajan ekranı görür ve orada gördüğü bir sırrı yazabilir. Eylemin bir metni gizli bir parametrenin değerine eşitse, o parametre olarak yazılır: `{"param": "PRIVATE_NOTE"}`. Değeri yalnızca içeren bir metin reddedilir, kimlik bilgisine benzeyen bir metin de (bir GitHub token'ı, bir API anahtarı, bir özel anahtar). `ecr compile` bir dosya yazmadan önce aynı şeyleri reddeder. Bir sırrın değerini yalnızca `ECR_PARAM_` değişkeni tanımlıyken bilir.
+
+### Bir onarımı pull request içinde kontrol etmek
+
+Onarılmış bir iz depoya bir pull request ile gelir. `ecr diff` neyin değiştiğini adım id'si ve kontrol id'si ile gösterir, `--repair` ise değişiklik bir adım için bir yeni eylemden ibaret değilse başarısız olur. Değişikliği kimin yazdığı fark etmez, `ecr repair`, bir ajan ya da bir kişi:
+
+```text
+$ git show main:$TRACE > /tmp/old.trace.json
+$ pnpm ecr diff /tmp/old.trace.json $TRACE --repair
+/tmp/old.trace.json -> packages/adapter-fixture/examples/anna-first-item.trace.json: 1 change
+  ~ steps[s3].action
+      was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+      now: {"index":0,"kind":"toggleAt"}
+oracles  sha256:d340f7083c6535be unchanged
+repair   ok: one new action for step s3, nothing else changed
+```
+
+Bir kontrolü silen ya da değiştiren, bir adım ekleyen ya da taşıyan veya personayı değiştiren bir değişiklik, her değişikliğin yoluyla başarısız olur, örneğin `a check or a step changed: steps[s3].checkpoints[done]`. Böyle bir değişiklik doğru olabilir, ama bir onarım değildir: onu bir kişi inceler.
 
 <a name="a-bug-is-a-test-too"></a>
 

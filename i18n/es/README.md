@@ -180,7 +180,7 @@ Lo que cuenta en contra de ECR: una traza no es estable y falla 3 reproducciones
 
 ## En qué punto está
 
-- **Funciona hoy:** el comando `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), un adaptador de referencia y un adaptador móvil que compila a flujos de Maestro. Medido en LocalSend, en emuladores Android: reproducciones sin modelo y reparaciones que `ecr repair` comprobó en el dispositivo.
+- **Funciona hoy:** el comando `ecr` (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), un adaptador de referencia y un adaptador móvil que compila a flujos de Maestro. Medido en LocalSend, en emuladores Android: reproducciones sin modelo y reparaciones que `ecr repair` comprobó en el dispositivo.
 - **Publicado:** el 26 de noviembre de 2026, la versión 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) y el preprint del artículo ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), ambos en Zenodo.
 - **Desde la 0.1.0:** la ley L6 ya pasa en el adaptador de referencia, un primer servidor MCP permite a un agente explorar el adaptador de referencia y recibir una traza válida, y las trazas de ejemplo se pueden comprobar en Python. Llegaron en 9 pull requests de [Sahinord](https://github.com/Sahinord), el primer contribuidor externo. Detalle: [CHANGELOG.md](../../CHANGELOG.md).
 - **Todavía no:** iOS, un paquete en npm.

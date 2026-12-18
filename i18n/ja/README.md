@@ -180,7 +180,7 @@ ECR に不利な点：1 本のトレースが安定せず、20 回中 3 回、�
 
 ## 現状
 
-- **今動くもの：** `ecr` コマンド（`validate`、`compile`、`replay`、`repair`、`conformance`）、リファレンスアダプター、そして Maestro フローにコンパイルするモバイルアダプター。LocalSend で Android エミュレーター上で計測済み：モデルなしの再生と、`ecr repair` がデバイス上で確認した修復。
+- **今動くもの：** `ecr` コマンド（`validate`、`compile`、`replay`、`repair`、`diff`、`conformance`）、リファレンスアダプター、そして Maestro フローにコンパイルするモバイルアダプター。LocalSend で Android エミュレーター上で計測済み：モデルなしの再生と、`ecr repair` がデバイス上で確認した修復。
 - **リリース済み：** 2026 年 11 月 26 日に、バージョン 0.1.0（[10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)）と論文のプレプリント（[10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)）。どちらも Zenodo にあります。
 - **0.1.0 以降：** 法則 L6 がリファレンスアダプターで通るようになり、最初の MCP サーバーでエージェントがリファレンスアダプターを探索して有効なトレースを受け取れるようになり、サンプルのトレースを Python で検証できるようになりました。いずれも最初の外部コントリビューター [Sahinord](https://github.com/Sahinord) による 9 件の pull request です。詳細：[CHANGELOG.md](../../CHANGELOG.md)。
 - **未着手：** iOS、npm パッケージ。

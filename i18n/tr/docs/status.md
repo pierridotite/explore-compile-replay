@@ -10,7 +10,7 @@ Parça parça: neyin taslak olduğu ve neyin başlamadığı. Kodla birlikte gü
 | Adaptör sözleşmesi, [`spec/contract.ts`](../../../spec/contract.ts) | Taslak. Tip kontrolünden geçti |
 | Yedi yasa, [`spec/laws.md`](../../../spec/laws.md) | Taslak |
 | Çekirdek, [`packages/core`](../../../packages/core/src/index.ts) | İlk dilim: bir sürücü aracılığıyla iz kaydetmek, doğrulamak, hash'ini almak, parametreleri çözmek, bir kaynak haritasını kontrol etmek, kaydedilmiş bir hatayı bir gerilemeden ayırmak |
-| `ecr` komutu, [`packages/cli`](../../../packages/cli/src/run.ts) | Bu depodan çalışır: `validate`, `compile`, `replay`, `repair`, `conformance`. Henüz npm'de değil. Bkz. [komut](command.md) |
+| `ecr` komutu, [`packages/cli`](../../../packages/cli/src/run.ts) | Bu depodan çalışır: `validate`, `compile`, `replay`, `repair`, `diff`, `conformance`. Henüz npm'de değil. Bkz. [komut](command.md) |
 | MCP sunucusu, [ilk sürüm](../../../packages/mcp/README.md) | Dört stdio aracı bellekteki referans adaptörü keşfeder ve geçerli bir iz döndürür; derlenmiş tekrar oynatmayla test edildi. Diğer adaptörler henüz desteklenmiyor |
 | Referans adaptör, [`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | Çalışıyor. Bellekte bir yapılacaklar listesi, sade bir `node:test` dosyasına derlenir |
 | Uygunluk kiti, [`packages/conformance`](../../../packages/conformance/src/index.ts) | L1, L2, L3, L4 (ağ kapalıyken), L5 ve L7'yi, çağıranın verdiği davranış değişiklikleriyle L6'yı da kontrol eder |

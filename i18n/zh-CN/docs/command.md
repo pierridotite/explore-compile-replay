@@ -104,7 +104,15 @@ FAIL  anna-first-item (node-test, 92 ms)
 $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/moved-adapter.ts --step s3 --action '{"kind":"toggleAt","index":0}'
 repaired  anna-first-item  step s3 (node-test)
       was: target_not_found  step s3: No item titled "Buy bread"
+      ~ steps[s3].action
+          was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+          now: {"index":0,"kind":"toggleAt"}
+      oracles  sha256:d340f7083c6535be unchanged
+      trace    sha256:bdb80b32bf5017f4 -> 34a5626c6852f2f7
+      file     sha256:e334c7dd3714f162 -> 637360dff3e6492b
 ```
+
+写入之前，`ecr repair` 会再检查一次结果：新轨迹与旧轨迹只差一个操作，别无其他，并且每个检查的哈希都与之前相同。加上 `--record <file>`，它会把这些哈希（修复前和修复后）写成 JSON：轨迹、编译出的文件、检查，以及重放的结果。这份记录不含系统的任何消息，也不含任何参数值。
 
 一个补丁只包含一步和一个操作。它无法删除或削弱任何检查，因为它根本没有办法指名某个检查。勾选错误的条目（`"index": 1`）可以通过这一步，但会让检查 `done` 失败，于是被拒绝。而当重放在某个检查上中断时，什么都不会被接受：
 
@@ -113,6 +121,25 @@ $ pnpm ecr repair $TRACE --adapter packages/adapter-fixture/test/systems/drifted
 REFUSED  anna-first-item  step s1 (oracle_failed)
       Oracle not-done-yet failed. A failed oracle is never repaired: it is a regression or an intended change, and a person decides
 ```
+
+提出修复的智能体能看到屏幕，可能把它在屏幕上看到的秘密原样输入。操作中的文本如果等于某个秘密参数的值，就会写成该参数 `{"param": "PRIVATE_NOTE"}`。只是包含该值的文本会被拒绝，形似凭据的文本（GitHub 令牌、API 密钥、私钥）也会被拒绝。`ecr compile` 在写文件之前也拒绝同样的内容。只有设置了对应的 `ECR_PARAM_` 变量时，它才知道秘密的值。
+
+### 在拉取请求中检查修复
+
+修复后的轨迹通过拉取请求进入仓库。`ecr diff` 按步骤 id 和检查 id 显示改动，加上 `--repair` 时，只要改动不是给一步换一个新操作，就会失败。改动是 `ecr repair`、智能体还是人写的，都一样：
+
+```text
+$ git show main:$TRACE > /tmp/old.trace.json
+$ pnpm ecr diff /tmp/old.trace.json $TRACE --repair
+/tmp/old.trace.json -> packages/adapter-fixture/examples/anna-first-item.trace.json: 1 change
+  ~ steps[s3].action
+      was: {"kind":"toggle","title":{"param":"ITEM_TITLE"}}
+      now: {"index":0,"kind":"toggleAt"}
+oracles  sha256:d340f7083c6535be unchanged
+repair   ok: one new action for step s3, nothing else changed
+```
+
+删除或修改检查、添加或移动步骤、或者修改人物设定的改动都会失败，并给出每处改动的路径，例如 `a check or a step changed: steps[s3].checkpoints[done]`。这样的改动也许是对的，但它不是修复：由人来审查。
 
 <a name="a-bug-is-a-test-too"></a>
 

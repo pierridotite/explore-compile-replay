@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { CompiledArtifact } from "../../../spec/schema.ts";
-import { RepairRefused, checkPatchLocality, record, repair, type RefusalReason } from "../../core/src/index.ts";
+import { RepairRefused, checkPatchLocality, hashOracles, hashTrace, record, repair, type RefusalReason } from "../../core/src/index.ts";
 import { createFixtureAdapter, type TodoAction, type TodoTrace } from "../src/adapter.ts";
 import { bugExploration, exampleExploration, exampleValues } from "../src/example.ts";
 import buggy from "./systems/buggy-adapter.ts";
@@ -114,4 +114,83 @@ test("checkPatchLocality: a patch may change its own step and the header, never 
 
   const dropped = artifact("header 1\na1", [{ stepId: "a", startLine: 2, endLine: 2 }]);
   assert.match(checkPatchLocality(before, dropped, "a").join(), /same steps/);
+});
+
+/** The example trace with step s4 broken on the reference system: it removes an item that is not there. */
+async function brokenRemove(): Promise<TodoTrace> {
+  const trace = await exampleTrace();
+  return { ...trace, steps: trace.steps.map((step) => (step.id === "s4" ? { ...step, action: { kind: "remove", title: "Wrong" } } : step)) };
+}
+
+test("repair: a secret value typed in the proposal is written as its parameter, and the record names it", async () => {
+  const adapter = createFixtureAdapter();
+  const target = adapter.targets[0]!;
+  const trace = await brokenRemove();
+  const proposal = { stepId: "s4", action: { kind: "remove", title: exampleValues.PRIVATE_NOTE } as TodoAction };
+
+  const result = await repair(adapter, target, trace, proposal, params);
+
+  assert.deepEqual(result.action, { kind: "remove", title: { param: "PRIVATE_NOTE" } });
+  assert.deepEqual(result.trace.steps[3]!.action, result.action);
+  assert.equal(JSON.stringify(result.trace).includes(exampleValues.PRIVATE_NOTE), false);
+  assert.equal(result.artifact.content.includes(exampleValues.PRIVATE_NOTE), false);
+  assert.deepEqual(result.record.redacted, [{ path: "action.title", what: "PRIVATE_NOTE" }]);
+  assert.equal(JSON.stringify(result.record).includes(exampleValues.PRIVATE_NOTE), false);
+});
+
+test("repair: the record holds the hashes before and after, and the oracles hash the same", async () => {
+  const adapter = createFixtureAdapter({ system: system("target-moved") });
+  const target = adapter.targets[0]!;
+  const trace = await exampleTrace();
+  const { record: kept } = await repair(adapter, target, trace, { stepId: "s3", action: { kind: "toggleAt", index: 0 } }, params);
+
+  assert.equal(kept.schema, "ecr.repair/0");
+  assert.deepEqual([kept.traceId, kept.stepId, kept.divergence.type], ["anna-first-item", "s3", "target_not_found"]);
+  assert.equal(kept.trace.before, hashTrace(trace));
+  assert.notEqual(kept.trace.after, kept.trace.before);
+  assert.notEqual(kept.artifact.after, kept.artifact.before);
+  assert.equal(kept.oracles.after, kept.oracles.before);
+  assert.equal(kept.oracles.before, hashOracles(trace));
+  assert.deepEqual(kept.replay, { before: "fail", after: "pass" });
+});
+
+test("repair: a proposal whose text contains a secret value, or looks like a credential, is refused", async () => {
+  const adapter = createFixtureAdapter();
+  const target = adapter.targets[0]!;
+  const trace = await brokenRemove();
+  const inside = { stepId: "s4", action: { kind: "remove", title: `Note: ${exampleValues.PRIVATE_NOTE}` } as TodoAction };
+  await assert.rejects(repair(adapter, target, trace, inside, params), (error: RepairRefused) => {
+    assert.equal(error.reason, "secret");
+    assert.match(error.message, /the value of PRIVATE_NOTE at action\.title/);
+    assert.equal(error.message.includes(exampleValues.PRIVATE_NOTE), false);
+    return true;
+  });
+  const token = { stepId: "s4", action: { kind: "remove", title: `ghp_${"a1".repeat(18)}` } as TodoAction };
+  assert.equal(await refusal(repair(adapter, target, trace, token, params)), "secret");
+});
+
+test("record: a secret value typed as a literal while exploring is written as its parameter", async () => {
+  const typed = {
+    ...exampleExploration,
+    steps: exampleExploration.steps.map((step) =>
+      step.id === "s2" ? { ...step, action: { kind: "add", title: exampleValues.PRIVATE_NOTE } as TodoAction } : step,
+    ),
+  };
+  const trace = await record(createFixtureAdapter(), typed);
+  assert.deepEqual(trace.steps[1]!.action, { kind: "add", title: { param: "PRIVATE_NOTE" } });
+  assert.deepEqual(trace, await exampleTrace());
+});
+
+test("record: a literal that contains a secret value stops the exploration", async () => {
+  const typed = {
+    ...exampleExploration,
+    steps: exampleExploration.steps.map((step) =>
+      step.id === "s2" ? { ...step, action: { kind: "add", title: `My ${exampleValues.PRIVATE_NOTE}` } as TodoAction } : step,
+    ),
+  };
+  await assert.rejects(record(createFixtureAdapter(), typed), (error: Error) => {
+    assert.match(error.message, /Law L7: the value of PRIVATE_NOTE at steps\.1\.action\.title/);
+    assert.equal(error.message.includes(exampleValues.PRIVATE_NOTE), false);
+    return true;
+  });
 });

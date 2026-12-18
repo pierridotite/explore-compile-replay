@@ -209,6 +209,95 @@ test("repair accepts a new action for the step that diverged, and writes the tra
   }
 });
 
+test("repair prints the diff and the hashes, writes a record with --record, and diff --repair checks the change", async () => {
+  const dir = scratch();
+  try {
+    const copy = join(dir, "anna.trace.json");
+    copyFileSync(join(root, TRACE), copy);
+    const old = join(dir, "old.trace.json");
+    copyFileSync(join(root, TRACE), old);
+    const recordFile = join(dir, "repair.json");
+
+    const right = await ecr(["repair", copy, "--adapter", MOVED, "--step", "s3", "--action", '{"kind":"toggleAt","index":0}', "--record", recordFile], VALUES);
+    assert.equal(right.code, 0, right.err);
+    assert.match(right.out, /~ steps\[s3\]\.action/);
+    assert.match(right.out, /oracles  sha256:[0-9a-f]{16} unchanged/);
+    const kept = JSON.parse(readFileSync(recordFile, "utf8"));
+    assert.equal(kept.schema, "ecr.repair/0");
+    assert.equal(kept.oracles.before, kept.oracles.after);
+    assert.equal(JSON.stringify(kept).includes(exampleValues.PRIVATE_NOTE), false);
+
+    const checked = await ecr(["diff", old, copy, "--repair"]);
+    assert.equal(checked.code, 0, checked.err);
+    assert.match(checked.out, /1 change/);
+    assert.match(checked.out, /repair   ok: one new action for step s3/);
+
+    // The same file with a check removed by hand is not a repair.
+    const weakened = JSON.parse(readFileSync(copy, "utf8"));
+    weakened.steps[2].checkpoints = [];
+    writeFileSync(copy, JSON.stringify(weakened));
+    const refused = await ecr(["diff", old, copy, "--repair"]);
+    assert.equal(refused.code, 1);
+    assert.match(refused.out, /oracles  sha256:[0-9a-f]{16} -> [0-9a-f]{16} CHANGED/);
+    assert.match(refused.err, /a check or a step changed: steps\[s3\]\.checkpoints\[done\]/);
+    // Without --repair, diff only shows.
+    assert.equal((await ecr(["diff", old, copy])).code, 0);
+    assert.equal((await ecr(["diff", old])).code, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("repair writes a secret value typed in the action as its parameter, and refuses one inside a text", async () => {
+  const dir = scratch();
+  try {
+    const copy = join(dir, "anna.trace.json");
+    const trace = JSON.parse(readFileSync(join(root, TRACE), "utf8"));
+    trace.steps[3].action = { kind: "remove", title: "Wrong" };
+    writeFileSync(copy, `${JSON.stringify(trace, null, 2)}\n`);
+
+    const inside = await ecr(["repair", copy, "--adapter", ADAPTER, "--step", "s4", "--action", JSON.stringify({ kind: "remove", title: `x ${exampleValues.PRIVATE_NOTE}` })], VALUES);
+    assert.equal(inside.code, 1);
+    assert.match(inside.err, /\(secret\)/);
+    assert.equal(inside.err.includes(exampleValues.PRIVATE_NOTE), false);
+
+    const typed = await ecr(["repair", copy, "--adapter", ADAPTER, "--step", "s4", "--action", JSON.stringify({ kind: "remove", title: exampleValues.PRIVATE_NOTE })], VALUES);
+    assert.equal(typed.code, 0, typed.err);
+    assert.match(typed.out, /action\.title: a secret value, written as parameter PRIVATE_NOTE/);
+    assert.equal(typed.out.includes(exampleValues.PRIVATE_NOTE), false);
+    const written = readFileSync(copy, "utf8");
+    assert.equal(written.includes(exampleValues.PRIVATE_NOTE), false);
+    assert.deepEqual(JSON.parse(written).steps[3].action, { kind: "remove", title: { param: "PRIVATE_NOTE" } });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("compile refuses to write a trace that holds a secret value or a credential", async () => {
+  const dir = scratch();
+  try {
+    const trace = JSON.parse(readFileSync(join(root, TRACE), "utf8"));
+    trace.steps[1].action = { kind: "add", title: exampleValues.PRIVATE_NOTE };
+    const leaky = join(dir, "leaky.trace.json");
+    writeFileSync(leaky, JSON.stringify(trace));
+    // Without the value in the environment, compile cannot know it is one.
+    assert.equal((await ecr(["compile", leaky, "--adapter", ADAPTER, "--out", dir])).code, 0);
+    const known = await ecr(["compile", leaky, "--adapter", ADAPTER, "--out", join(dir, "known")], VALUES);
+    assert.equal(known.code, 1);
+    assert.match(known.err, /SECRET  .*leaky\.trace\.json \(law L7, nothing written\)/);
+    assert.match(known.err, /the value of PRIVATE_NOTE at steps\.1\.action\.title/);
+    assert.equal(known.err.includes(exampleValues.PRIVATE_NOTE), false);
+
+    trace.steps[1].action = { kind: "add", title: `token ghp_${"a".repeat(36)}` };
+    writeFileSync(leaky, JSON.stringify(trace));
+    const shaped = await ecr(["compile", leaky, "--adapter", ADAPTER, "--out", join(dir, "shaped")]);
+    assert.equal(shaped.code, 1);
+    assert.match(shaped.err, /a GitHub token at steps\.1\.action\.title/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("repair refuses a failed oracle, and says what it needs", async () => {
   const oracle = await ecr(["repair", TRACE, "--adapter", DRIFTED, "--step", "s1", "--action", '{"kind":"add","title":"Anything"}'], VALUES);
   assert.equal(oracle.code, 1);

@@ -10,7 +10,7 @@ Parte por parte, con lo que es un borrador y lo que no ha empezado. Se actualiza
 | Contrato del adaptador, [`spec/contract.ts`](../../../spec/contract.ts) | Borrador. Con comprobación de tipos |
 | Siete leyes, [`spec/laws.md`](../../../spec/laws.md) | Borrador |
 | Núcleo, [`packages/core`](../../../packages/core/src/index.ts) | Primera parte: grabar una traza a través de un driver, validarla, calcular su hash, resolver parámetros, comprobar un mapa de fuentes, distinguir un bug registrado de una regresión |
-| Comando `ecr`, [`packages/cli`](../../../packages/cli/src/run.ts) | Se ejecuta desde este repositorio: `validate`, `compile`, `replay`, `repair`, `conformance`. Aún no está en npm. Ver [el comando](command.md) |
+| Comando `ecr`, [`packages/cli`](../../../packages/cli/src/run.ts) | Se ejecuta desde este repositorio: `validate`, `compile`, `replay`, `repair`, `diff`, `conformance`. Aún no está en npm. Ver [el comando](command.md) |
 | Servidor MCP, [primera versión](../../../packages/mcp/README.md) | Cuatro herramientas stdio exploran el adaptador de referencia en memoria y devuelven una traza válida; probado con la reproducción compilada. Otros adaptadores aún no están soportados |
 | Adaptador de referencia, [`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | Funciona. Una lista de tareas en memoria, compilada a un archivo `node:test` normal |
 | Kit de conformidad, [`packages/conformance`](../../../packages/conformance/src/index.ts) | Comprueba L1, L2, L3, L4 (con la red cerrada), L5 y L7, y L6 con cambios de comportamiento que aporta quien lo llama |

@@ -10,7 +10,7 @@ Từng phần một, phần nào là bản nháp và phần nào chưa bắt đ�
 | Hợp đồng adapter, [`spec/contract.ts`](../../../spec/contract.ts) | Bản nháp. Đã kiểm tra kiểu |
 | Bảy định luật, [`spec/laws.md`](../../../spec/laws.md) | Bản nháp |
 | Lõi, [`packages/core`](../../../packages/core/src/index.ts) | Phần đầu tiên: ghi một trace qua driver, xác thực nó, tính hash, phân giải tham số, kiểm tra source map, phân biệt một lỗi đã ghi với một hồi quy |
-| Lệnh `ecr`, [`packages/cli`](../../../packages/cli/src/run.ts) | Chạy từ repo này: `validate`, `compile`, `replay`, `repair`, `conformance`. Chưa có trên npm. Xem [lệnh](command.md) |
+| Lệnh `ecr`, [`packages/cli`](../../../packages/cli/src/run.ts) | Chạy từ repo này: `validate`, `compile`, `replay`, `repair`, `diff`, `conformance`. Chưa có trên npm. Xem [lệnh](command.md) |
 | Máy chủ MCP, [phiên bản đầu](../../../packages/mcp/README.md) | Bốn công cụ stdio khám phá adapter tham chiếu trong bộ nhớ và trả về một trace hợp lệ; đã kiểm tra qua bản phát lại đã biên dịch. Chưa hỗ trợ các adapter khác |
 | Adapter tham chiếu, [`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | Chạy được. Một danh sách việc cần làm trong bộ nhớ, biên dịch ra một file `node:test` bình thường |
 | Bộ kiểm tra tuân thủ, [`packages/conformance`](../../../packages/conformance/src/index.ts) | Kiểm tra L1, L2, L3, L4 (khi ngắt mạng), L5 và L7, và L6 với các thay đổi hành vi do bên gọi cung cấp |

@@ -10,7 +10,7 @@
 | 适配器契约，[`spec/contract.ts`](../../../spec/contract.ts) | 草案。通过类型检查 |
 | 七条定律，[`spec/laws.md`](../../../spec/laws.md) | 草案 |
 | 核心，[`packages/core`](../../../packages/core/src/index.ts) | 第一部分：通过驱动记录轨迹、校验、计算哈希、解析参数、检查源码映射、区分已记录的 bug 和回归 |
-| `ecr` 命令，[`packages/cli`](../../../packages/cli/src/run.ts) | 从本仓库运行：`validate`、`compile`、`replay`、`repair`、`conformance`。还没有发布到 npm。见[命令说明](command.md) |
+| `ecr` 命令，[`packages/cli`](../../../packages/cli/src/run.ts) | 从本仓库运行：`validate`、`compile`、`replay`、`repair`、`diff`、`conformance`。还没有发布到 npm。见[命令说明](command.md) |
 | MCP 服务器，[第一版](../../../packages/mcp/README.md) | 四个 stdio 工具探索内存中的参考适配器并返回有效的轨迹；已通过编译后的回放测试。尚不支持其他适配器 |
 | 参考适配器，[`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | 可以运行。一个内存中的待办清单，编译为普通的 `node:test` 文件 |
 | 一致性套件，[`packages/conformance`](../../../packages/conformance/src/index.ts) | 检查 L1、L2、L3、L4（断网时）、L5 和 L7，以及借助调用方提供的行为变化检查 L6 |

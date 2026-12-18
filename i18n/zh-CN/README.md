@@ -180,7 +180,7 @@ ECR 想成为任何人都能实现的标准，而不只是一个工具。
 
 ## 当前进展
 
-- **现在可用：** `ecr` 命令（`validate`、`compile`、`replay`、`repair`、`conformance`）、一个参考适配器，以及一个编译为 Maestro flow 的移动适配器。已在 LocalSend 上、在 Android 模拟器中测量：不调用模型的重放，以及由 `ecr repair` 在设备上检查的修复。
+- **现在可用：** `ecr` 命令（`validate`、`compile`、`replay`、`repair`、`diff`、`conformance`）、一个参考适配器，以及一个编译为 Maestro flow 的移动适配器。已在 LocalSend 上、在 Android 模拟器中测量：不调用模型的重放，以及由 `ecr repair` 在设备上检查的修复。
 - **已发布：** 2026 年 11 月 26 日，0.1.0 版本（[10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)）和论文的预印本（[10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)），都在 Zenodo 上。
 - **0.1.0 之后：** 法则 L6 现已在参考适配器上通过；首个 MCP 服务器让智能体可以探索参考适配器并拿回一份有效的轨迹；示例轨迹也可以用 Python 校验。这些来自首位外部贡献者 [Sahinord](https://github.com/Sahinord) 的 9 个 pull request。详情：[CHANGELOG.md](../../CHANGELOG.md)。
 - **尚未开始：** iOS、npm 包。

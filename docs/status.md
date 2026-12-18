@@ -10,7 +10,7 @@ Part by part, with what is a draft and what is not started. Updated with the cod
 | Adapter contract, [`spec/contract.ts`](../spec/contract.ts) | Draft. Type-checked |
 | Seven laws, [`spec/laws.md`](../spec/laws.md) | Draft |
 | Core, [`packages/core`](../packages/core/src/index.ts) | First slice: record a trace through a driver, validate it, hash it, resolve parameters, check a source map, tell a recorded bug from a regression |
-| `ecr` command, [`packages/cli`](../packages/cli/src/run.ts) | Runs from this repository: `validate`, `compile`, `replay`, `repair`, `conformance`. Not on npm yet. See [the command](command.md) |
+| `ecr` command, [`packages/cli`](../packages/cli/src/run.ts) | Runs from this repository: `validate`, `compile`, `replay`, `repair`, `diff`, `conformance`. Not on npm yet. See [the command](command.md) |
 | MCP server, [first slice](../packages/mcp/README.md) | Four stdio tools explore the in-memory reference adapter and return a valid trace; tested through compiled replay. Other adapters are not supported yet |
 | Reference adapter, [`packages/adapter-fixture`](../packages/adapter-fixture/src/adapter.ts) | Runs. A to-do list in memory, compiled to a plain `node:test` file |
 | Conformance kit, [`packages/conformance`](../packages/conformance/src/index.ts) | Checks L1, L2, L3, L4 (with the network closed), L5 and L7, and L6 with behaviour changes supplied by the caller |

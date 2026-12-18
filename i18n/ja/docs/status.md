@@ -10,7 +10,7 @@
 | アダプター契約、[`spec/contract.ts`](../../../spec/contract.ts) | ドラフト。型チェック済み |
 | 7 つの法則、[`spec/laws.md`](../../../spec/laws.md) | ドラフト |
 | コア、[`packages/core`](../../../packages/core/src/index.ts) | 最初の部分：ドライバーを通じたトレースの記録、検証、ハッシュ、パラメーターの解決、ソースマップの確認、記録済みのバグとリグレッションの区別 |
-| `ecr` コマンド、[`packages/cli`](../../../packages/cli/src/run.ts) | このリポジトリから実行：`validate`、`compile`、`replay`、`repair`、`conformance`。npm にはまだありません。[コマンド](command.md)を参照 |
+| `ecr` コマンド、[`packages/cli`](../../../packages/cli/src/run.ts) | このリポジトリから実行：`validate`、`compile`、`replay`、`repair`、`diff`、`conformance`。npm にはまだありません。[コマンド](command.md)を参照 |
 | MCP サーバー、[最初の版](../../../packages/mcp/README.md) | 4 つの stdio ツールでメモリ上の参照アダプターを探索し、有効なトレースを返す。コンパイル済みリプレイでテスト済み。他のアダプターはまだ未対応 |
 | リファレンスアダプター、[`packages/adapter-fixture`](../../../packages/adapter-fixture/src/adapter.ts) | 動作します。メモリ上の ToDo リストで、普通の `node:test` ファイルにコンパイルされます |
 | 適合性キット、[`packages/conformance`](../../../packages/conformance/src/index.ts) | L1、L2、L3、L4（ネットワーク遮断時）、L5、L7、そして呼び出し側が与える振る舞いの変化による L6 を検証 |

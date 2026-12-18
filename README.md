@@ -170,7 +170,7 @@ What counts against ECR: one trace is not stable, and fails 3 replays of 20 on t
 
 ## Where it stands
 
-- **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.
+- **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `diff`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.
 - **Released:** on 26 November 2026, version 0.1.0 ([10.5281/zenodo.24565053](https://doi.org/10.5281/zenodo.24565053)) and the preprint of the paper ([10.5281/zenodo.24565285](https://doi.org/10.5281/zenodo.24565285)), both on Zenodo.
 - **Since 0.1.0:** law L6 now passes on the reference adapter, a first MCP server lets an agent explore the reference adapter and get a valid trace back, and the example traces can be checked in Python. They came in 9 pull requests from [Sahinord](https://github.com/Sahinord), the first outside contributor. Details: [CHANGELOG.md](CHANGELOG.md).
 - **Not yet:** iOS, a package on npm.

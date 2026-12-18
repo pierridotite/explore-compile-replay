@@ -11,7 +11,7 @@
 import { connect } from "node:net";
 import type { Adapter, Received, Target, TypedTrace } from "../../../spec/contract.ts";
 import type { CompiledArtifact, Divergence, ReplayResult } from "../../../spec/schema.ts";
-import { canonicalJson, checkPatchLocality, checkSourceMap, firstBug, hashTrace, outcomeOf, resolveParams, repair, RepairRefused, type RepairProposal } from "../../core/src/index.ts";
+import { canonicalJson, checkNoSecret, checkPatchLocality, checkSourceMap, firstBug, hashTrace, outcomeOf, resolveParams, repair, RepairRefused, type RepairProposal } from "../../core/src/index.ts";
 
 export type LawId = "L1" | "L2" | "L3" | "L4" | "L5" | "L6" | "L7";
 export type LawStatus = "pass" | "fail" | "partial" | "skipped";
@@ -281,6 +281,8 @@ export async function checkAdapter<State, A, O>(
         if (stored.includes(value)) noSecret.push(`${name}: the trace contains the value of ${param.name}`);
         if (artifact.content.includes(value)) noSecret.push(`${name}: the artifact contains the value of ${param.name}`);
       }
+      // L7: and no text shaped like a credential, declared or not.
+      for (const problem of checkNoSecret(testCase.trace, artifact.content, [])) noSecret.push(`${name}: ${problem}`);
     }
   }
 

@@ -207,7 +207,7 @@ ECR 是一种模式，而不是一个移动端工具：任何智能体能够使�
 **用 ECR 构建的项目：**
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)，作者 [pierridotite](https://github.com/pierridotite)，面向移动应用，是第一个写出 ECR 轨迹的项目。论文中是它的智能体探索了 LocalSend，从中保留的 7 份轨迹在那里无需模型即可重放：[结果](#results-on-localsend)。
-- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)，作者 [pierridotite](https://github.com/pierridotite) 和 [AntoninR-cmd](https://github.com/AntoninR-cmd)，面向网站：扮演角色的智能体在桌面和手机浏览器中使用网站，每条路径都编译成一个 Playwright 测试，在 CI 中无需模型即可重放。
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)，作者 [pierridotite](https://github.com/pierridotite) 和 [AntoninR-cmd](https://github.com/AntoninR-cmd)，面向网站：扮演角色的智能体在桌面和手机浏览器中使用网站，每条路径都编译成一个 Playwright 测试，在 CI 中无需模型即可重放。在 [Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md) 上，它的 6 条路径在无模型的情况下重放 120 次，120 次通过；测试者发现手机法语版中有两处文字仍是英文，已在 [excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112) 中提出了修复。
 
 <details>
 <summary>可以构建的创意</summary>

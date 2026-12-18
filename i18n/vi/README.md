@@ -207,7 +207,7 @@ ECR là một mẫu, không phải một công cụ cho di động: bất kỳ h
 **Được xây dựng với ECR:**
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), của [pierridotite](https://github.com/pierridotite), cho ứng dụng di động, dự án đầu tiên ghi trace ECR. Các agent của nó đã khám phá LocalSend cho bài báo, và 7 trace được giữ lại từ đó phát lại được ở đó mà không cần mô hình: [kết quả](#results-on-localsend).
-- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), của [pierridotite](https://github.com/pierridotite) và [AntoninR-cmd](https://github.com/AntoninR-cmd), cho website. Các agent đóng vai persona dùng một trang web trên trình duyệt máy tính và điện thoại, và mỗi đường đi được biên dịch thành một test Playwright, phát lại trong CI mà không cần mô hình.
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), của [pierridotite](https://github.com/pierridotite) và [AntoninR-cmd](https://github.com/AntoninR-cmd), cho website. Các agent đóng vai persona dùng một trang web trên trình duyệt máy tính và điện thoại, và mỗi đường đi được biên dịch thành một test Playwright, phát lại trong CI mà không cần mô hình. Trên [Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md), sáu đường đi của nó được phát lại 120 trên 120 lần không cần mô hình, và các tester đã tìm thấy hai nhãn còn bằng tiếng Anh trong bản tiếng Pháp trên điện thoại, với bản sửa được đề xuất trong [excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112).
 
 <details>
 <summary>Các ý tưởng để xây dựng</summary>

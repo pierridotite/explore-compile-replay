@@ -207,7 +207,7 @@ O ECR é um padrão, não uma ferramenta móvel: qualquer sistema que um agente 
 **Construído com o ECR:**
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), de [pierridotite](https://github.com/pierridotite), para apps móveis, o primeiro projeto que escreve traces do ECR. Os agentes dele exploraram o LocalSend para o artigo, e os 7 traces mantidos dessas explorações são reexecutados lá sem modelo: [resultados](#results-on-localsend).
-- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), de [pierridotite](https://github.com/pierridotite) e [AntoninR-cmd](https://github.com/AntoninR-cmd), para sites. Agentes com personas usam um site em navegadores de desktop e de celular, e cada percurso é compilado em um teste do Playwright que é reexecutado na CI sem modelo.
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers), de [pierridotite](https://github.com/pierridotite) e [AntoninR-cmd](https://github.com/AntoninR-cmd), para sites. Agentes com personas usam um site em navegadores de desktop e de celular, e cada percurso é compilado em um teste do Playwright que é reexecutado na CI sem modelo. No [Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md), seus seis percursos foram reexecutados 120 de 120 vezes sem modelo, e seus testadores encontraram dois textos em inglês na versão francesa para celular, com uma correção proposta em [excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112).
 
 <details>
 <summary>Ideias para construir</summary>

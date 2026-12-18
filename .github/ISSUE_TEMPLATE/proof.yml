@@ -1,0 +1,55 @@
+name: Proof on a real app
+description: Replayed an ECR trace on an app? Show the run, and it gets listed in the README.
+title: "Proof: "
+labels: ["proof"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. This issue is public, and so is the line in the README.
+        Post only what you are allowed to show. No tokens, no private data.
+        A security finding goes to the app's maintainers in private, never here.
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: Name, version and a public link (repository or store page).
+      placeholder: "LocalSend v1.19.0, https://github.com/localsend/localsend"
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter and agent
+      description: Which adapter compiled the trace, and which agent explored the app.
+      placeholder: "mobile adapter (Maestro), claude-sonnet-5-5"
+    validations:
+      required: true
+  - type: input
+    id: trace
+    attributes:
+      label: One trace
+      description: A public link to a trace that passes `ecr validate`.
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: The replay run
+      description: A public run where the replay ran with no model. Green or red, both are useful.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: How many replays, how many passed, and anything that broke (a reworded text, a dialog, a slow screen).
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission
+      options:
+        - label: I am allowed to test this app, and everything above can be public.
+          required: true

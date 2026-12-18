@@ -176,6 +176,8 @@ ECR'nin aleyhine olanlar: bir iz kararlı değil ve bir Geri basışının hemen
 
 <a name="where-it-stands"></a>
 
+**ECR'yi başka bir uygulamada tekrar oynattınız mı?** [Kanıtı gösterin](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml): uygulama, `ecr validate` testini geçen bir iz ve tekrarının modelsiz geçtiği herkese açık bir çalıştırma. Herkese açık bir uygulamadaki her kanıt, sahibinin adı ve çalıştırmasıyla burada listelenir. Başarısız bir tekrar da olur: ECR'nin nerede kırıldığını gösterir.
+
 ## Şu anki durum
 
 - **Bugün çalışan:** `ecr` komutu (`validate`, `compile`, `replay`, `repair`, `conformance`), bir referans adaptör ve Maestro akışlarına derleyen bir mobil adaptör. LocalSend'de, Android emülatörlerinde ölçüldü: model kullanmayan yeniden oynatmalar ve `ecr repair`'in cihaz üzerinde denetlediği onarımlar.

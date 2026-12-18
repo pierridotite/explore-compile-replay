@@ -176,6 +176,8 @@ ECR 想成为任何人都能实现的标准，而不只是一个工具。
 
 <a name="where-it-stands"></a>
 
+**在别的应用上回放过 ECR？**[来展示证据](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml)：应用、一条通过 `ecr validate` 的轨迹，以及一次在没有模型的情况下回放通过的公开运行。每个公开应用上的证据都会列在这里，署上作者的名字并附上运行链接。回放失败也欢迎：它说明了 ECR 在哪里会出问题。
+
 ## 当前进展
 
 - **现在可用：** `ecr` 命令（`validate`、`compile`、`replay`、`repair`、`conformance`）、一个参考适配器，以及一个编译为 Maestro flow 的移动适配器。已在 LocalSend 上、在 Android 模拟器中测量：不调用模型的重放，以及由 `ecr repair` 在设备上检查的修复。

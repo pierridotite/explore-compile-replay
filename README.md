@@ -166,6 +166,8 @@ What counts against ECR: one trace is not stable, and fails 3 replays of 20 on t
 
 </details>
 
+**Replayed ECR on another app?** [Show the proof](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml): the app, one trace that passes `ecr validate`, and a public run where its replay passed with no model. Each proof on a public app is listed here, credited by name, with its run. A failed replay is welcome too: it says where ECR breaks.
+
 ## Where it stands
 
 - **Works today:** the `ecr` command (`validate`, `compile`, `replay`, `repair`, `conformance`), a reference adapter, and a mobile adapter that compiles to Maestro flows. Measured on LocalSend, on Android emulators: replays with no model, and repairs that `ecr repair` checked on the device.

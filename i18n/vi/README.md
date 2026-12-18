@@ -176,6 +176,8 @@ Những điểm bất lợi cho ECR: một trace không ổn định, thất b�
 
 <a name="where-it-stands"></a>
 
+**Bạn đã replay ECR trên một ứng dụng khác?** [Hãy cho xem bằng chứng](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml): ứng dụng, một trace qua được `ecr validate`, và một lần chạy công khai mà replay qua được không cần model. Mỗi bằng chứng trên một ứng dụng công khai được liệt kê ở đây, ghi tên người làm, kèm lần chạy. Một replay thất bại cũng được hoan nghênh: nó cho biết ECR hỏng ở đâu.
+
 ## Tiến độ hiện tại
 
 - **Đã chạy được:** lệnh `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), một adapter tham chiếu, và một adapter di động biên dịch ra flow Maestro. Đã đo trên LocalSend, trên trình giả lập Android: phát lại không dùng mô hình, và các lần sửa được `ecr repair` kiểm tra ngay trên thiết bị.

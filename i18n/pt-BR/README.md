@@ -176,6 +176,8 @@ O que conta contra o ECR: um trace não é estável e falha 3 reexecuções de 2
 
 <a name="where-it-stands"></a>
 
+**Reproduziu o ECR em outro app?** [Mostre a prova](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml): o app, um trace que passa no `ecr validate` e uma execução pública em que o replay passou sem modelo. Cada prova em um app público é listada aqui, com o nome do autor e a execução. Um replay que falha também é bem-vindo: mostra onde o ECR quebra.
+
 ## Onde está
 
 - **Funciona hoje:** o comando `ecr` (`validate`, `compile`, `replay`, `repair`, `conformance`), um adaptador de referência e um adaptador móvel que compila para fluxos do Maestro. Medido no LocalSend, em emuladores Android: reexecuções sem modelo e reparos que o `ecr repair` verificou no dispositivo.

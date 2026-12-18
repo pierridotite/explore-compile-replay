@@ -176,6 +176,8 @@ ECR に不利な点：1 本のトレースが安定せず、20 回中 3 回、�
 
 <a name="where-it-stands"></a>
 
+**別のアプリで ECR を再生しましたか？** [証拠を見せてください](https://github.com/pierridotite/explore-compile-replay/issues/new?template=proof.yml)：アプリ、`ecr validate` を通るトレース 1 本、モデルなしで再生が通った公開の実行。公開アプリでの証拠は、作者名と実行へのリンクとともにここに載せます。失敗した再生も歓迎です：ECR がどこで壊れるかを教えてくれます。
+
 ## 現状
 
 - **今動くもの：** `ecr` コマンド（`validate`、`compile`、`replay`、`repair`、`conformance`）、リファレンスアダプター、そして Maestro フローにコンパイルするモバイルアダプター。LocalSend で Android エミュレーター上で計測済み：モデルなしの再生と、`ecr repair` がデバイス上で確認した修復。

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent testers, built on Explore-Compile-Replay</title>
+<meta name="description" content="Persona agents use your phone app or your website like real people. Every path they take becomes a standard test that replays in CI with no model. Open source, by Pierre Raffalli.">
+<link rel="icon" href="img/ecr.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pierridotite.github.io/explore-compile-replay/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent testers, built on Explore-Compile-Replay">
+<meta property="og:description" content="Persona agents test your phone app or your website once. Every path becomes a standard test that replays in CI with no model.">
+<meta property="og:url" content="https://pierridotite.github.io/explore-compile-replay/">
+<meta property="og:image" content="https://pierridotite.github.io/explore-compile-replay/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Agent testers that leave tests behind: mobile-agent-testers for phone apps, web-agent-testers for websites, both built on Explore-Compile-Replay.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pierridotite.github.io/explore-compile-replay/og.png">
+<style>
+:root{--bg:#ffffff;--fg:#18181b;--mute:#52525b;--line:#e4e4e7;--card:#fafafa;--green:#1f883d;--code:#f4f4f5;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--fg:#fafafa;--mute:#a1a1aa;--line:#27272a;--card:#111114;--green:#3fb950;--code:#18181b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+nav .links a{margin-left:20px;color:var(--mute);text-decoration:none}
+nav .links a:hover{color:var(--fg)}
+header{padding:56px 0 40px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 18px}
+.lead{font-size:20px;color:var(--mute);max-width:720px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+.btn.main{background:#18181b;color:#fafafa;border-color:#3f3f46}
+.btn img{width:22px;height:22px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.5px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 26px;max-width:760px}
+.how img{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column}
+.card .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.card .top img{width:52px;height:52px}
+.card h3{margin:0;font-size:20px}
+.card .kind{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.card p{margin:0 0 12px}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--mute);font-size:15.5px}
+.card ul li{margin-bottom:4px}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.card .foot a{font-weight:600}
+.stars{color:var(--mute);font-size:14px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,monospace;margin:0 0 14px}
+.paper{display:grid;grid-template-columns:1fr;gap:10px;max-width:820px}
+.paper .t{font-weight:700;font-size:19px}
+.paper .m{color:var(--mute);font-size:15px}
+.paper .r{margin:6px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+.steps div{font-size:15.5px;color:var(--mute)}
+.steps b{color:var(--fg);display:block;font-size:17px;margin-bottom:2px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14.5px}
+footer a{color:var(--mute)}
+.how img.dark-only{display:none}
+@media (prefers-color-scheme:dark){.how img.light-only{display:none}.how img.dark-only{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <a class="brand" href="./"><img src="img/ecr.svg" alt="" width="30" height="30">Agent testers</a>
+  <span class="links"><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#paper">Paper</a><a href="https://github.com/pierridotite">GitHub</a></span>
+</nav>
+
+<header>
+  <h1>AI testers that leave tests behind.</h1>
+  <p class="lead">Persona agents use your phone app or your website like real people and report what blocks them. Every path they take becomes a standard test that replays in CI with no model.</p>
+  <div class="cta">
+    <a class="btn main" href="https://github.com/pierridotite/mobile-agent-testers"><img src="img/mobile.svg" alt="">For phone apps</a>
+    <a class="btn main" href="https://github.com/pierridotite/web-agent-testers"><img src="img/web.svg" alt="">For websites</a>
+    <a class="btn" href="https://github.com/pierridotite/explore-compile-replay"><img src="img/ecr.svg" alt="">The ECR core</a>
+  </div>
+</header>
+
+<section id="tools">
+  <h2>One idea, one tool per platform</h2>
+  <p class="sub">Each tool writes the same kind of trace, defined by Explore-Compile-Replay (ECR), and compiles it to the test runner of its platform. Pick the one for what you ship.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><img src="img/mobile.svg" alt=""><div><div class="kind">Phone apps</div><h3>mobile-agent-testers</h3></div></div>
+      <p>20 AI testers on 20 different phones, in parallel, on GitHub's free runners.</p>
+      <ul>
+        <li>Each tester is a Claude Code agent with its own iOS Simulator or Android emulator, playing a persona.</li>
+        <li>Flutter, React Native, Expo, native Kotlin and Swift, Kotlin Multiplatform, Capacitor and .NET MAUI.</li>
+        <li>Bug reports with screenshots. Android paths replay as Maestro flows.</li>
+      </ul>
+      <pre>gh repo create my-testers --public \
+  --template pierridotite/mobile-agent-testers --clone
+cd my-testers &amp;&amp; ./setup.sh</pre>
+      <div class="foot"><a href="https://github.com/pierridotite/mobile-agent-testers">Repository</a><a href="https://pierridotite.github.io/mobile-agent-testers/">Dashboard demo</a><span class="stars" data-repo="pierridotite/mobile-agent-testers"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><img src="img/web.svg" alt=""><div><div class="kind">Websites</div><h3>web-agent-testers</h3></div></div>
+      <p>AI testers use your website like real people, on desktop and phone.</p>
+      <ul>
+        <li>A Claude Code plugin: several testers at once, each a persona with its own browser.</li>
+        <li>Runs on your machine, in your own Claude Code: no runner, no API key, no server.</li>
+        <li>Every path they take becomes a Playwright test.</li>
+        <li>Co-maintained with <a href="https://github.com/AntoninR-cmd">Antonin Rivron</a>.</li>
+      </ul>
+      <pre>/plugin marketplace add pierridotite/web-agent-testers
+/plugin install web-agent-testers@web-agent-testers
+/web-agent-testers:test-site http://localhost:3000</pre>
+      <div class="foot"><a href="https://github.com/pierridotite/web-agent-testers">Repository</a><a href="https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/todomvc-react.md">A real run</a><span class="stars" data-repo="pierridotite/web-agent-testers"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="top"><img src="img/ecr.svg" alt=""><div><div class="kind">The shared core</div><h3>Explore-Compile-Replay</h3></div></div>
+      <p>The pattern and the open contract both tools follow, with a paper.</p>
+      <ul>
+        <li>A typed trace format, a compiler to Maestro flows, a command line, an MCP server and a conformance kit.</li>
+        <li>A bounded repair: when the app changes, it can change how a step finds its target, never what the test checks.</li>
+        <li>Build your own tester on it, for another platform.</li>
+      </ul>
+      <pre>git clone https://github.com/pierridotite/explore-compile-replay
+cd explore-compile-replay &amp;&amp; pnpm install &amp;&amp; pnpm check</pre>
+      <div class="foot"><a href="https://github.com/pierridotite/explore-compile-replay">Repository</a><a href="https://github.com/pierridotite/explore-compile-replay#build-with-ecr">Build with ECR</a><span class="stars" data-repo="pierridotite/explore-compile-replay"></span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="how" class="how">
+  <h2>How it works</h2>
+  <p class="sub">AI agents are good at finding what nobody thought to test. They are also slow, they cost money on every run, and they never take the same path twice. ECR keeps the first part and removes the rest.</p>
+  <img class="light-only" src="img/how-it-works-light.svg" alt="Explore once with an agent. The trace is compiled to a test file that runs without ECR and is replayed in CI with no model. When the app changes, a bounded repair proposes a patch, which is compiled again." width="900" height="212">
+  <img class="dark-only" src="img/how-it-works-dark.svg" alt="" width="900" height="212">
+  <div class="steps">
+    <div><b>Explore</b>An agent plays a persona and uses the app once. Each action and each check is recorded in a typed trace.</div>
+    <div><b>Compile</b>The trace becomes a standard test file: a Maestro flow for a phone app, a Playwright test for a website. It runs without ECR.</div>
+    <div><b>Replay</b>The file runs in CI with no model and no tokens. A bug the agent found stays in the test until it is fixed.</div>
+  </div>
+</section>
+
+<section id="paper">
+  <h2>The paper</h2>
+  <div class="paper">
+    <div class="t">Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests</div>
+    <div class="m">Pierre Raffalli, 2026. Preprint, 8 pages, Zenodo.</div>
+    <p class="r">Measured on LocalSend, a real open-source app: no injected regression ended green, and a one-step repair was accepted for 25 of the 26 traces broken by a reworded text, every check unchanged. Changes that need two steps are refused.</p>
+    <div class="row">
+      <a class="btn main" href="https://doi.org/10.5281/zenodo.24565285">Read the paper</a>
+      <a class="btn" href="https://github.com/pierridotite/explore-compile-replay#results-on-localsend">Results and limits</a>
+      <a class="btn" href="https://github.com/pierridotite/explore-compile-replay/blob/main/paper/protocol.md">Protocol</a>
+    </div>
+    <details>
+      <summary>Cite it (BibTeX)</summary>
+<pre>@misc{raffalli2026ecr,
+  title     = {Explore, Compile, Replay: Turning Persona-Driven Agent Explorations into Deterministic Tests},
+  author    = {Raffalli, Pierre},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24565285},
+  url       = {https://doi.org/10.5281/zenodo.24565285},
+  note      = {Preprint}
+}</pre>
+    </details>
+  </div>
+</section>
+
+<footer>
+  Made by Pierre Raffalli · <a href="https://www.linkedin.com/in/pierre-raffalli/">LinkedIn</a> · <a href="https://github.com/pierridotite">GitHub</a> · mobile-agent-testers and web-agent-testers are MIT, Explore-Compile-Replay is Apache-2.0.
+</footer>
+
+</div>
+<script>
+document.querySelectorAll(".stars[data-repo]").forEach(function (el) {
+  fetch("https://api.github.com/repos/" + el.dataset.repo)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && typeof d.stargazers_count === "number") {
+        el.textContent = d.stargazers_count.toLocaleString("en-US") + " stars";
+      }
+    })
+    .catch(function () {});
+});
+</script>
+</body>
+</html>

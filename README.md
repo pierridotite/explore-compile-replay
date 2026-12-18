@@ -17,6 +17,8 @@
 
 <sub>English · [简体中文](i18n/zh-CN/README.md) · [日本語](i18n/ja/README.md) · [Español](i18n/es/README.md) · [Português](i18n/pt-BR/README.md) · [Tiếng Việt](i18n/vi/README.md) · [Türkçe](i18n/tr/README.md)</sub>
 
+<sub>Part of the agent testers built on ECR: [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · **Explore-Compile-Replay** · [home page](https://pierridotite.github.io/explore-compile-replay/)</sub>
+
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-follow-dark.svg"><img src="assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
 <a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 

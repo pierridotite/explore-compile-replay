@@ -17,6 +17,8 @@
 
 <sub>[English](../../README.md) · 简体中文 · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português](../pt-BR/README.md) · [Tiếng Việt](../vi/README.md) · [Türkçe](../tr/README.md)</sub>
 
+<sub>基于 ECR 的智能体测试工具系列： [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · **Explore-Compile-Replay** · [主页](https://pierridotite.github.io/explore-compile-replay/)</sub>
+
 <a href="https://www.linkedin.com/in/pierre-raffalli/"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/linkedin-follow-dark.svg"><img src="../../assets/linkedin-follow-light.svg" alt="Follow Pierre Raffalli on LinkedIn" width="160" height="54"></picture></a>
 <a href="#paper"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/paper-dark.svg"><img src="../../assets/paper-light.svg" alt="Read about the paper" width="160" height="54"></picture></a>
 

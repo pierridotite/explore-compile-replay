@@ -207,7 +207,7 @@ ECR はパターンであり、モバイル用のツールではありません�
 **ECR で作られたもの：**
 
 - [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers)、作者 [pierridotite](https://github.com/pierridotite)。モバイルアプリ向けで、ECR のトレースを書く最初のプロジェクトです。論文ではこのプロジェクトのエージェントが LocalSend を探索し、そこから残した 7 本のトレースはモデルなしで再生できます：[結果](#results-on-localsend)。
-- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)、作者 [pierridotite](https://github.com/pierridotite) と [AntoninR-cmd](https://github.com/AntoninR-cmd)。Web サイト向けで、ペルソナを演じるエージェントがデスクトップとスマートフォンのブラウザでサイトを使い、各経路はモデルなしで CI で再生される Playwright のテストにコンパイルされます。[Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md) では 6 つの経路がモデルなしで 120 回中 120 回再生され、テスターはスマートフォンのフランス語版に英語のまま残った 2 つの表示を見つけました。[excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112) で修正を提案しています。
+- [web-agent-testers](https://github.com/pierridotite/web-agent-testers)、作者 [pierridotite](https://github.com/pierridotite) と [AntoninR-cmd](https://github.com/AntoninR-cmd)。Web サイト向けで、ペルソナを演じるエージェントがデスクトップとスマートフォンのブラウザでサイトを使い、各経路はモデルなしで CI で再生される Playwright のテストにコンパイルされます。[Excalidraw](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/excalidraw.md) では 6 つの経路がモデルなしで 120 回中 120 回再生され、テスターはスマートフォンのフランス語版に英語のまま残った 2 つの表示を見つけました。[excalidraw/excalidraw#13112](https://github.com/excalidraw/excalidraw/pull/13112) で修正を提案しています。[reveal.js](https://github.com/pierridotite/web-agent-testers/blob/main/docs/runs/reveal.md) では 10 の経路が 200 回中 200 回再生され、テスターはスマートフォンでスライドへのリンクが最初のスライドを開くことを見つけました。[hakimel/reveal.js#3986](https://github.com/hakimel/reveal.js/pull/3986) で修正を提案しています。
 
 <details>
 <summary>作れるもののアイデア</summary>

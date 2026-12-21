@@ -1,0 +1,102 @@
+{
+ "rq": "rq3",
+ "kind": "web_replay",
+ "system": "excalidraw",
+ "app_commit": "28a9b1711dc0625b8ab5d643dc871810ee13642f",
+ "target": "180-days",
+ "run": 50924036790,
+ "browser": "chromium",
+ "model_calls": 0,
+ "traces": [
+  {
+   "trace_id": "amelie-library-fr",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    }
+   ]
+  },
+  {
+   "trace_id": "amelie-shape-tools-fr",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    }
+   ]
+  },
+  {
+   "trace_id": "arjun-clear-canvas",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    }
+   ]
+  },
+  {
+   "trace_id": "arjun-tools-and-export",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    },
+    {
+     "outcome": "fail"
+    }
+   ]
+  },
+  {
+   "trace_id": "nadia-help-keyboard-shortcuts",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    }
+   ]
+  },
+  {
+   "trace_id": "nadia-menu-dark-background",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    },
+    {
+     "outcome": "pass"
+    }
+   ]
+  }
+ ]
+}

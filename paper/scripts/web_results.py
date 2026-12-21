@@ -1,6 +1,7 @@
 """Turns the Playwright reports of the web study into one result file per target (amendment 7, parts B, C, D).
 
   python3 paper/scripts/web_results.py <folder with out-<target>.json> <probe.json>
+  python3 paper/scripts/web_results.py --excalidraw <folder with <target>.log> <run id>
   python3 paper/scripts/web_results.py --summary
 
 probe.json holds the heading of the current slide after each step, on the unchanged deck. It says which
@@ -86,6 +87,26 @@ def convert(folder, probe_file):
         json.dump(data, open(os.path.join(OUT, f"{target}.json"), "w"), indent=1)
 
 
+def convert_excalidraw(folder, run):
+    """The traces as the agents left them, on older commits of the app, from the public job logs of the
+    workflow web-releases (one <target>.log each). The logs give the outcome of each replay, not its stop."""
+    out = os.path.join(ROOT, "results", "web", "excalidraw")
+    os.makedirs(out, exist_ok=True)
+    workflow = open(os.path.join(os.path.dirname(ROOT), ".github", "workflows", "web-releases.yml")).read()
+    for target, commit in re.findall(r"name: ([\w-]+), commit: ([0-9a-f]{40})", workflow):
+        log = re.sub(r"\x1b\[[0-9;]*m", "", open(os.path.join(folder, f"{target}.log")).read())
+        assert f"COMMIT={commit}" in log
+        replays = defaultdict(list)
+        for mark, name in re.findall(r"([✓✘]) +\d+ \[chromium\] › \S+/([\w-]+)\.spec\.ts", log):
+            replays[name].append({"outcome": "pass" if mark == "✓" else "fail"})
+        assert [len(runs) for runs in replays.values()] == [3] * 6
+        data = {"rq": "rq3", "kind": "web_replay", "system": "excalidraw", "app_commit": commit, "target": target, "run": int(run),
+                "browser": "chromium", "model_calls": 0,
+                "traces": [{"trace_id": name, "version": "raw", "replays": runs} for name, runs in sorted(replays.items())]}
+        json.dump(data, open(os.path.join(out, f"{target}.json"), "w"), indent=1)
+        print(target, sum(x["outcome"] == "pass" for runs in replays.values() for x in runs), "of 18 pass")
+
+
 def summary():
     held, device = Counter(), {}
     for path in sorted(glob.glob(os.path.join(TRACES, "*.json"))):
@@ -128,5 +149,7 @@ def summary():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--summary"]:
         summary()
+    elif sys.argv[1] == "--excalidraw":
+        convert_excalidraw(*sys.argv[2:])
     else:
         convert(*sys.argv[1:])

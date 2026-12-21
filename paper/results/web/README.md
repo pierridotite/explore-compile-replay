@@ -1,6 +1,6 @@
 # Web results of the second study
 
-Protocol: amendment 7, parts B, C and D. One file per target in `reveal/`, written by `paper/scripts/web_results.py`; `--summary` prints every count below. 10 traces of reveal.js at `e240e17`, 3 replays each, Chromium, 2026-12-21, no model. `raw` is the trace as the agent left it, `checked` the same steps with the heading checks added.
+Protocol: amendment 7, parts B, C and D. One file per target, written by `paper/scripts/web_results.py`; `--summary` prints the counts of reveal.js. 10 traces of reveal.js at `e240e17`, 3 replays each, Chromium, 2026-12-21, no model; Excalidraw is at the end. `raw` is the trace as the agent left it, `checked` the same steps with the heading checks added.
 
 ## Can the test fail
 
@@ -37,3 +37,21 @@ The 2 red traces are the same on both releases and stop at step 18: the slide "L
 6.0.0 is not measured. Its demo page loads SCSS files and bare modules, so it needs the development server of the project, and this study serves files with no build.
 
 Images of the deck that come from other hosts were blocked by the network of the machine.
+
+## Excalidraw, older commits
+
+The 6 traces, as the agents left them, 3 replays each. Run 50924036790 of the workflow `web-releases`; one file per commit in `excalidraw/`. A first run, 50923828234, did not build the older commits, because the script used pnpm where they need yarn; it gives no result.
+
+| Commit | Before `9743fa5` | Replays that pass | Traces that pass |
+|---|---|---|---|
+| `9743fa5` | 0 days | 18 of 18 | 6 of 6 |
+| `d732d4f` | 30 days | 18 of 18 | 6 of 6 |
+| `97c68dd` | 90 days | 18 of 18 | 6 of 6 |
+| `28a9b17` | 180 days | 9 of 18 | 3 of 6 |
+
+The 3 traces that stop at 180 days stop in all 3 replays, all on phones, on a control that exists in both versions with another HTML element under it:
+
+- `amelie-shape-tools-fr` and `arjun-tools-and-export` stop at step 2. The rectangle tool was a hidden radio button under its icon, so the click on `toolbar-rectangle` is caught by the icon. The toolbar was rewritten in `339d3c37`.
+- `amelie-library-fr` stops at step 5. "Bibliothèque" was a label around a hidden checkbox, and is a button in the later version, so no button has that name.
+
+Class: `false_alarm` for the 3. This comes from the source and the log of the replay; nobody used the old version by hand. The versions with added checks were not made for Excalidraw yet.

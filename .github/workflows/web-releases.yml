@@ -37,7 +37,15 @@ jobs:
         run: |
           sed -i "s/^COMMIT=[0-9a-f]*/COMMIT=$COMMIT/" examples/excalidraw/serve.sh
           grep "^COMMIT=$COMMIT" examples/excalidraw/serve.sh
-          bash examples/excalidraw/serve.sh "$RUNNER_TEMP/excalidraw"
+          DIR="$RUNNER_TEMP/excalidraw"
+          git init -q "$DIR"
+          git -C "$DIR" fetch -q --depth 1 https://github.com/excalidraw/excalidraw "$COMMIT"
+          git -C "$DIR" checkout -q FETCH_HEAD
+          # The app moved from yarn to pnpm in between: build an older commit with its own yarn
+          if grep -q '"packageManager": "yarn' "$DIR/package.json"; then
+            (cd "$DIR" && corepack enable yarn && yarn install --frozen-lockfile && yarn build:app:docker)
+          fi
+          bash examples/excalidraw/serve.sh "$DIR"
       - name: Replay the six paths 3 times on Chromium
         env:
           BASE_URL: http://127.0.0.1:8105

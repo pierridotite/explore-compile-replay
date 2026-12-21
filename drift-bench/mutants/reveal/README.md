@@ -2,7 +2,7 @@
 
 The web drifts of the second study (`paper/protocol.md`, amendment 7, part C), for the demo deck of reveal.js at commit `e240e17`. Each file is one patch of `demo.html`; its first line says what it changes, and `git apply <file>` applies it. They are committed before any replay on a mutant. An AI assistant wrote them.
 
-The rule: 3 changes for each class, on the slides that the most traces use, ties broken by the order of the first visit. The 10 traces visit "The HTML Presentation Framework" (the first slide) 10 times, "Hello There" 8 times and "Vertical Slides" 6 times. The next one, "Basement Level 1", is visited by 5.
+The rule: 3 changes for each class, on the slides that the most traces use, ties broken by the order of the first visit. The 10 traces visit "The HTML Presentation Framework" (the first slide) 10 times, "Hello There" 8 times and "Vertical Slides" 6 times. "Pretty Code" is also visited 6 times, but later.
 
 D2 (identifier) does not apply: no step targets an identifier.
 

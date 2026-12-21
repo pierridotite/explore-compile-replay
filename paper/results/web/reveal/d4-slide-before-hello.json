@@ -1,0 +1,587 @@
+{
+ "rq": "rq3",
+ "kind": "web_replay",
+ "system": "reveal.js",
+ "app_commit": "e240e175232fa2de660a02bc0d7bf5f655b159bb",
+ "target": "d4-slide-before-hello",
+ "browser": "chromium",
+ "model_calls": 0,
+ "started_at": "2026-12-21T22:56:09.991Z",
+ "traces": [
+  {
+   "trace_id": "amelie-back-to-start",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 874,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 589,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 603,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-find-onscreen-controls",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4677,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4479,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4421,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-read-deck-to-code",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 7096,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 6996,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 7005,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-read-table-slide",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5758,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5726,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5651,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-first-slides-zoom",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 5999,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 6094,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 6079,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-slow-reach-by-keys",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5575,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5619,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s8",
+      "type": "oracle_failed"
+     },
+     "ms": 5565,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-theme-white-and-back",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4715,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4833,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4902,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": false
+  },
+  {
+   "trace_id": "nadia-navigate-and-overview",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5430,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5511,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5508,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "nadia-search-code-slide",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5485,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5458,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5574,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": false
+  },
+  {
+   "trace_id": "nadia-space-through-vertical",
+   "version": "checked",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5468,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5442,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s2",
+      "type": "oracle_failed"
+     },
+     "ms": 5497,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-back-to-start",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 532,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 515,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 517,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-find-onscreen-controls",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4415,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4417,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4382,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-read-deck-to-code",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1952,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1934,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1983,
+     "bugs_fixed": [
+      "s8-textContrast-1"
+     ]
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "amelie-read-table-slide",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1981,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1957,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 972,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-first-slides-zoom",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4817,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 5933,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4943,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-slow-reach-by-keys",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 893,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1667,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 712,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "arjun-theme-white-and-back",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4723,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4809,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 4696,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": false
+  },
+  {
+   "trace_id": "nadia-navigate-and-overview",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1960,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1953,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 1942,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  },
+  {
+   "trace_id": "nadia-search-code-slide",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5527,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5498,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "fail",
+     "stop": {
+      "step": "s6",
+      "type": "oracle_failed"
+     },
+     "ms": 5473,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": false
+  },
+  {
+   "trace_id": "nadia-space-through-vertical",
+   "version": "raw",
+   "replays": [
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 401,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 449,
+     "bugs_fixed": []
+    },
+    {
+     "outcome": "pass",
+     "stop": null,
+     "ms": 416,
+     "bugs_fixed": []
+    }
+   ],
+   "touched": true
+  }
+ ]
+}

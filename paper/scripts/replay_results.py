@@ -7,6 +7,9 @@ Usage: replay_results.py <lines of the run page> <SHA256SUMS of the frozen trace
 Replays not listed as FAIL on the run page are passes: the page gives one line per trace with
 its counts and one line for each replay that does not give what the trace recorded.
 The last replay of each trace ran with the network of the tools cut (replay_set.py).
+
+A run on a later version of the app (amendment 7, part D) has "later version of the app" in its first
+line. Its version and commit are read from the "Android app:" line, and the file is release-<version>-<run>.json.
 """
 import json, pathlib, re, sys
 
@@ -46,5 +49,13 @@ r = {'rq': rq, 'kind': 'replay_set', 'system': 'localsend', 'run': run,
      'device': 'Android emulator of the workflow at cd31933', 'per_trace': per_trace,
      'replays': replays,
      'source': 'public lines of the run page, ' + lines_file.name}
+if 'later version of the app' in head:
+    version, commit = re.search(r'^Android app: \S+ (\S+) at ([0-9a-f]{40})', text, re.M).groups()
+    mat = r['traces_commit']
+    r.update(rq='rq3', app_tag=version, app_commit=commit, mat_commit=mat, recorded_on='v1.19.0',
+             ecr_commit='65f8064cf675124a3d902ed6647f7c92cf782dc1', device=f'Android emulator of the workflow at {mat[:7]}')
+    (out / f'release-{version}-{run}.json').write_text(json.dumps(r, indent=1) + '\n', encoding='utf-8')
+    print(len(replays), sum(x['outcome'] == 'pass' for x in replays), per_trace)
+    sys.exit()
 (out / (f'replay-{mutant}-{run}.json' if mutant else f'replay-{run}.json')).write_text(json.dumps(r, indent=1) + '\n', encoding='utf-8')
 print(len(replays), sum(x['outcome'] == 'pass' for x in replays), per_trace)

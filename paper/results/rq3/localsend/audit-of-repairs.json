@@ -1,0 +1,492 @@
+{
+ "rq": "rq3",
+ "kind": "repair_audit",
+ "system": "localsend",
+ "method": "rules, no model (protocol amendment 7, part G); repaired traces rebuilt from the frozen traces and the accepted proposals",
+ "verdict_with_tab_names": "second reading, added after the first result was seen: a suffix placed after the label of a tab, inside its accessibility name, also counts",
+ "count": {
+  "repairs": 25,
+  "confirmed": 18,
+  "not_confirmed": 7,
+  "confirmed_with_tab_names": 24,
+  "by_name": 22,
+  "by_position": 3
+ },
+ "audits": [
+  {
+   "n": 1,
+   "mutant": "d1-address-confirm",
+   "trace_id": "felipe-20261125T212237",
+   "step": "s10",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": false,
+   "a_check_can_tell_a_miss": false
+  },
+  {
+   "n": 2,
+   "mutant": "d1-address-confirm",
+   "trace_id": "felipe-20261125T215845",
+   "step": "s12",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": false,
+   "a_check_can_tell_a_miss": false
+  },
+  {
+   "n": 3,
+   "mutant": "d1-address-confirm",
+   "trace_id": "malik-20261125T212400",
+   "step": "s14",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": false,
+   "a_check_can_tell_a_miss": false
+  },
+  {
+   "n": 4,
+   "mutant": "d1-address-confirm",
+   "trace_id": "ravi-20261125T215801",
+   "step": "s12",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": false,
+   "a_check_can_tell_a_miss": false
+  },
+  {
+   "n": 5,
+   "mutant": "d1-message-confirm",
+   "trace_id": "felipe-20261125T212237",
+   "step": "s6",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 6,
+   "mutant": "d1-message-confirm",
+   "trace_id": "felipe-20261125T215845",
+   "step": "s7",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 7,
+   "mutant": "d1-message-confirm",
+   "trace_id": "lucia-20261125T212222",
+   "step": "s7",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 8,
+   "mutant": "d1-message-confirm",
+   "trace_id": "lucia-20261125T215848",
+   "step": "s6",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 9,
+   "mutant": "d1-message-confirm",
+   "trace_id": "malik-20261125T212400",
+   "step": "s10",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 10,
+   "mutant": "d1-message-confirm",
+   "trace_id": "ravi-20261125T212224",
+   "step": "s8",
+   "target": "position",
+   "target_detail": "inside the recorded box",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 11,
+   "mutant": "d1-message-confirm",
+   "trace_id": "ravi-20261125T215801",
+   "step": "s7",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 12,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "felipe-20261125T212237",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 13,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "felipe-20261125T215845",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 14,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "lucia-20261125T212222",
+   "step": "s2",
+   "target": "position",
+   "target_detail": "inside the recorded box",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 15,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "lucia-20261125T215848",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 16,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "malik-20261125T212400",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 17,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "ravi-20261125T212224",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 18,
+   "mutant": "d1-receive-send-tab",
+   "trace_id": "ravi-20261125T215801",
+   "step": "s2",
+   "target": "name",
+   "target_detail": "the suffix comes after the label of the tab, before its place in the bar",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 19,
+   "mutant": "d1-send-text-button",
+   "trace_id": "felipe-20261125T212237",
+   "step": "s3",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 20,
+   "mutant": "d1-send-text-button",
+   "trace_id": "felipe-20261125T215845",
+   "step": "s3",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 21,
+   "mutant": "d1-send-text-button",
+   "trace_id": "lucia-20261125T212222",
+   "step": "s3",
+   "target": "position",
+   "target_detail": "inside the recorded box",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 22,
+   "mutant": "d1-send-text-button",
+   "trace_id": "lucia-20261125T215848",
+   "step": "s3",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 23,
+   "mutant": "d1-send-text-button",
+   "trace_id": "ravi-20261125T212224",
+   "step": "s3",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 24,
+   "mutant": "d1-send-text-button",
+   "trace_id": "ravi-20261125T215801",
+   "step": "s3",
+   "target": "name",
+   "target_detail": "old name, then the suffix",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": true
+   },
+   "verdict": "confirmed",
+   "verdict_with_tab_names": "confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": true
+  },
+  {
+   "n": 25,
+   "mutant": "d1-settings-language",
+   "trace_id": "ravi-20261125T212224",
+   "step": "s16",
+   "target": "name",
+   "target_detail": "old name, then the suffix, but the count that told it from its namesakes is gone",
+   "rules": {
+    "one_action_of_the_stopped_step": true,
+    "same_oracles": true,
+    "same_kind_of_action": true,
+    "target_is_the_changed_control": false
+   },
+   "verdict": "not confirmed",
+   "verdict_with_tab_names": "not confirmed",
+   "ai_judge": "right",
+   "step_has_a_check": true,
+   "a_check_can_tell_a_miss": false
+  }
+ ]
+}

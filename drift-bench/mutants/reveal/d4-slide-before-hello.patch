@@ -1,0 +1,16 @@
+# A new slide comes before 'Hello There'.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -48,6 +48,11 @@
+ 					</p>
+ 				</section>
+ 
++				<section>
++					<h2>Before We Start</h2>
++					<p>One more slide before the next one.</p>
++				</section>
++
+ 				<section>
+ 					<h2>Hello There</h2>
+ 					<p>

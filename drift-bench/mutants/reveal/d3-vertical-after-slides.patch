@@ -1,0 +1,33 @@
+# The vertical slides move after the slide 'Slides'.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -56,6 +56,14 @@
+ 					</p>
+ 				</section>
+ 
++				<section>
++					<h2>Slides</h2>
++					<p>
++						Not a coder? Not a problem. There's a fully-featured visual editor for authoring these,
++						try it out at <a href="https://slides.com" target="_blank">https://slides.com</a>.
++					</p>
++				</section>
++
+ 				<!-- Example of nested vertical slides -->
+ 				<section>
+ 					<section>
+@@ -98,13 +106,6 @@
+ 					</section>
+ 				</section>
+ 
+-				<section>
+-					<h2>Slides</h2>
+-					<p>
+-						Not a coder? Not a problem. There's a fully-featured visual editor for authoring these,
+-						try it out at <a href="https://slides.com" target="_blank">https://slides.com</a>.
+-					</p>
+-				</section>
+ 
+ 				<section data-visibility="hidden">
+ 					<h2>Hidden Slides</h2>

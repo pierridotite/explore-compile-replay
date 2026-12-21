@@ -1,0 +1,20 @@
+# The heading of the first slide moves below its credits.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -37,7 +37,6 @@
+ 							class="demo-logo"
+ 						/>
+ 					</a>
+-					<h3>The HTML Presentation Framework</h3>
+ 					<p>
+ 						<small
+ 							>Created by <a href="http://hakim.se">Hakim El Hattab</a> and
+@@ -46,6 +45,7 @@
+ 							></small
+ 						>
+ 					</p>
++					<h3>The HTML Presentation Framework</h3>
+ 				</section>
+ 
+ 				<section>

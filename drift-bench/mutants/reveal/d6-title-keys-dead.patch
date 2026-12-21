@@ -1,0 +1,17 @@
+# The keys no longer leave the first slide.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -695,6 +695,12 @@ Reveal.on( 'customevent', function() {
+ 				// Learn about plugins: https://revealjs.com/plugins/
+ 				plugins: [RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight],
+ 			});
++
++			// The arrow and Space keys do nothing on this slide
++			window.addEventListener('keydown', (event) => {
++				const heading = Reveal.getCurrentSlide()?.querySelector('h2, h3')?.textContent.trim();
++				if (heading === 'The HTML Presentation Framework') event.stopImmediatePropagation();
++			}, true);
+ 		</script>
+ 	</body>
+ </html>

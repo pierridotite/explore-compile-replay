@@ -1,0 +1,20 @@
+# The heading of the first slide shows 1 s late.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -695,6 +695,15 @@ Reveal.on( 'customevent', function() {
+ 				// Learn about plugins: https://revealjs.com/plugins/
+ 				plugins: [RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight],
+ 			});
++
++			// The heading of this slide shows 1 s after the slide does
++			const lateHeading = [...document.querySelectorAll('h2, h3')].find((h) => h.textContent.trim() === 'The HTML Presentation Framework');
++			lateHeading.hidden = true;
++			const showLate = () => {
++				if (Reveal.getCurrentSlide()?.contains(lateHeading)) setTimeout(() => (lateHeading.hidden = false), 1000);
++			};
++			Reveal.on('ready', showLate);
++			Reveal.on('slidechanged', showLate);
+ 		</script>
+ 	</body>
+ </html>

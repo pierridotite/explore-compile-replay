@@ -1,0 +1,13 @@
+# The heading of the slide 'Vertical Slides' ends with ' ›'.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -59,7 +59,7 @@
+ 				<!-- Example of nested vertical slides -->
+ 				<section>
+ 					<section>
+-						<h2>Vertical Slides</h2>
++						<h2>Vertical Slides ›</h2>
+ 						<p>Slides can be nested inside of each other.</p>
+ 						<p>Use the <em>Space</em> key to navigate through all slides.</p>
+ 						<br />

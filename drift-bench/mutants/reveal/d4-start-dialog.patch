@@ -1,0 +1,18 @@
+# A dialog opens over the first slide and keeps the keys until it is closed.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -695,6 +695,13 @@ Reveal.on( 'customevent', function() {
+ 				// Learn about plugins: https://revealjs.com/plugins/
+ 				plugins: [RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight],
+ 			});
++
++			const news = document.createElement('dialog');
++			news.innerHTML = '<p>What is new in this version</p><button>Continue</button>';
++			document.body.append(news);
++			news.showModal();
++			window.addEventListener('keydown', (event) => { if (news.open) event.stopImmediatePropagation(); }, true);
++			news.querySelector('button').addEventListener('click', () => news.close());
+ 		</script>
+ 	</body>
+ </html>

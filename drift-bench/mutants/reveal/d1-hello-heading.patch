@@ -1,0 +1,13 @@
+# The heading of the slide 'Hello There' ends with ' ›'.
+diff --git a/demo.html b/demo.html
+--- a/demo.html
++++ b/demo.html
+@@ -49,7 +49,7 @@
+ 				</section>
+ 
+ 				<section>
+-					<h2>Hello There</h2>
++					<h2>Hello There ›</h2>
+ 					<p>
+ 						reveal.js enables you to create beautiful interactive slide decks using HTML. This
+ 						presentation will show you examples of what it can do.

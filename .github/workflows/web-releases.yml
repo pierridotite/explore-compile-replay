@@ -1,0 +1,51 @@
+# Replays the web traces of Excalidraw on older commits of the app, for the paper
+# (paper/protocol.md, amendment 7, part D). No model, no secret. Started by hand.
+name: web-releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  excalidraw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: unchanged, commit: 9743fa54f920249a594305c9306e8204b6dbeaf7 }
+          - { name: 30-days, commit: d732d4f3d50e6ac092ec6e86a4e04a40546a9395 }
+          - { name: 90-days, commit: 97c68dd371e13c017a8dcca49f8b3995ba7890a8 }
+          - { name: 180-days, commit: 28a9b1711dc0625b8ab5d643dc871810ee13642f }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pierridotite/web-agent-testers
+          ref: af8259752a2d8677729275ee9f6a389a05f626a5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build and serve Excalidraw at the commit
+        env:
+          COMMIT: ${{ matrix.commit }}
+        run: |
+          sed -i "s/^COMMIT=[0-9a-f]*/COMMIT=$COMMIT/" examples/excalidraw/serve.sh
+          grep "^COMMIT=$COMMIT" examples/excalidraw/serve.sh
+          bash examples/excalidraw/serve.sh "$RUNNER_TEMP/excalidraw"
+      - name: Replay the six paths 3 times on Chromium
+        env:
+          BASE_URL: http://127.0.0.1:8105
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/out-${{ matrix.name }}.json
+        # A red replay is a result here, not a broken job
+        run: npx playwright test --config examples/excalidraw/playwright.config.ts --project chromium --repeat-each 3 --workers 1 --reporter list,json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: excalidraw-${{ matrix.name }}
+          path: ${{ runner.temp }}/out-${{ matrix.name }}.json
+          if-no-files-found: error
